@@ -8,10 +8,11 @@ import {
 import {
   getFirestore, doc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=10";
-import { KANJI } from "./kanji-data.js?v=10";
-import { t, LANG, LANGS, setLang } from "./i18n.js?v=10";
-import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=10";
+import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=11";
+import { KANJI } from "./kanji-data.js?v=11";
+import { t, LANG, LANGS, setLang } from "./i18n.js?v=11";
+import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=11";
+import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=11";
 
 // ---------------- Sozlamalar ----------------
 const MASTER_STREAK = 3;   // ketma-ket 3 marta to'g'ri = o'zlashtirilgan
@@ -87,6 +88,7 @@ function renderHeader(active) {
     <a href="#/" class="${active === "home" ? "on" : ""}">${t("nav_kanji")}</a>
     <a href="#/vocab" class="${active === "vocab" ? "on" : ""}">${t("nav_vocab")}</a>
     <a href="#/sent" class="${active === "sent" ? "on" : ""}">${t("nav_sent")}</a>
+    <a href="#/read" class="${active === "read" ? "on" : ""}">${t("nav_read")}</a>
     <a href="#/study" class="${active === "study" ? "on" : ""}">${t("nav_study")}</a>
     <a href="#/history" class="${active === "history" ? "on" : ""}">${t("nav_history")}</a>
     ${me.isAdmin ? `<a href="#/admin" class="${active === "admin" ? "on" : ""}">${t("nav_admin")}</a>` : ""}` : "";
@@ -488,10 +490,11 @@ async function saveAttempt(cfg, results, duration) {
 // ---------------- Natija ----------------
 function attLabel(a) {
   const k = a.kind || "kanji";
+  if (k === "read") return t("nav_read") + " · " + (a.mode === "exam" ? t("r_exam") : readLabel(a));
   if (k === "kanji") return a.review ? "Kanji · " + t("mistakes_l") : "Kanji · " + t("unit") + " " + unitsLabel(a.units);
   return kindLabel(k) + (a.review ? " · " + t("mistakes_l") : " · " + t("lessons_n", lessonsLabel(a.units)));
 }
-const modeLabel = a => (a.kind || "kanji") === "kanji" ? (MODE_KEYS.includes(a.mode) ? modeName(a.mode) : a.mode)
+const modeLabel = a => a.kind === "read" ? `⏱ ${a.tl || "—"} ${t("r_min_short")}${a.timeout ? " · ⏰" : ""}` : (a.kind || "kanji") === "kanji" ? (MODE_KEYS.includes(a.mode) ? modeName(a.mode) : a.mode)
   : String(a.mode || "").split(",").map(m => m === "mix" ? t("km_mix") : qtLabel(m)).join(", ");
 const qtAny = qt => MODE_KEYS.includes(qt) ? modeName(qt) : qtLabel(qt);
 
@@ -531,6 +534,7 @@ async function viewResult(uid, aid) {
   const [snap, usnap] = await Promise.all([getDoc(doc(db, "users", uid, "attempts", aid)),
     uid === S.user.uid ? Promise.resolve(null) : getDoc(doc(db, "users", uid))]);
   if (!snap.exists()) return errorPage(t("result_not_found"));
+  if (snap.data().kind === "read") return viewReadResult(uid, snap.data(), usnap, { resultTitle, fmtDt, fmtDur });
   if (snap.data().kind && snap.data().kind !== "kanji") return viewPracticeResult(uid, aid, snap.data(), usnap);
   const a = snap.data(), p = pct(a.correct, a.total), wrong = a.answers.filter(x => !x.ok), mine = uid === S.user.uid;
   page(`
@@ -636,7 +640,7 @@ async function adminAction(uid, who, act) {
       if (act === "delete" && self) return alert(t("err_self_delete"));
       if (!confirm(act === "delete" ? t("confirm_delete", who.username) : t("confirm_reset", who.username))) return;
       const all = await getDocs(collection(db, "users", uid, "attempts"));
-      const refs = [...all.docs.map(d => d.ref), ...["kstats", "vstats", "sstats"].map(m => doc(db, "users", uid, "meta", m))];
+      const refs = [...all.docs.map(d => d.ref), ...["kstats", "vstats", "sstats", "rstats"].map(m => doc(db, "users", uid, "meta", m))];
       for (let i = 0; i < refs.length; i += 400) {
         const b = writeBatch(db); refs.slice(i, i + 400).forEach(r => b.delete(r)); await b.commit();
       }
@@ -738,6 +742,7 @@ async function viewStudy(params) {
 }
 
 initPractice({ db, S, page, loading, flash, go, setCleanup: fn => { quizCleanup = fn; } });
+initReading({ db, S, page, loading, flash, go, setCleanup: fn => { quizCleanup = fn; } });
 
 // ---------------- Router ----------------
 async function route() {
@@ -759,6 +764,8 @@ async function route() {
       case "vocab": return await viewVocabHome(params);
       case "vquiz": return await viewVocabQuiz(params);
       case "sent": return await viewSentHome(params);
+      case "read": return await viewReadHome(params);
+      case "rquiz": return viewReadQuiz(params);
       case "squiz": return await viewSentQuiz(params);
       case "quiz": return await viewQuiz(params);
       case "result": return await viewResult(parts[1], parts[2]);
@@ -780,7 +787,7 @@ $("#logout").onclick = async () => { await signOut(auth); location.hash = "#/log
 // Til almashtirish: test o'rtasida bo'lsa, qayta boshlanmasligi uchun faqat sarlavhani yangilaymiz
 $("#langsw").addEventListener("click", e => {
   const b = e.target.closest("[data-lang]"); if (!b || b.dataset.lang === LANG()) return;
-  const inQuiz = /^#\/(quiz|vquiz|squiz)/.test(location.hash) && document.getElementById("quiz");
+  const inQuiz = /^#\/(quiz|vquiz|squiz|rquiz)/.test(location.hash) && document.getElementById("quiz");
   setLang(b.dataset.lang);
   if (inQuiz && !confirm(t("lang_quiz_confirm"))) { renderHeader(curActive); return; }
   route();

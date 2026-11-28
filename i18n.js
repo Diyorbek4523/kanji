@@ -1,9 +1,9 @@
 // Tarjimalar: o'zbek (uz), ingliz (en), rus (ru). Til tanlovi brauzerda saqlanadi.
-import { KANJI } from "./kanji-data.js?v=10";
-import { VOCAB } from "./vocab-data.js?v=10";
-import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=10";
-import { CONTENT_EN } from "./content-en.js?v=10";
-import { CONTENT_RU } from "./content-ru.js?v=10";
+import { KANJI } from "./kanji-data.js?v=11";
+import { VOCAB } from "./vocab-data.js?v=11";
+import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=11";
+import { CONTENT_EN } from "./content-en.js?v=11";
+import { CONTENT_RU } from "./content-ru.js?v=11";
 
 export const LANGS = ["uz", "en", "ru"];
 let lang = (() => {
@@ -77,6 +77,20 @@ const D = {
     study_sub: "Kanjini bosing — rasm, o'qilishi, misol va eslab qolish usuli chiqadi. Ko'rinishlarni yashirib, o'zingizni tekshiring.",
     picture: "Rasm", in_mistake_list: "xatolar ro'yxatida", you_stats: "Sizda",
     page_not_found: "Sahifa topilmadi.", error_happened: "Xatolik yuz berdi",
+    nav_read: "O'qish", read_title: "O'qib tushunish", read_sub: "Imtihondagidek qisqa matnlar (1–9 mavzu): o'qing, topshiriqni bajaring, oxirida gapma-gap tarjima va javoblarni ko'ring.",
+    r_done: "o'qilgan matn", r_avg: "o'rtacha natija", r_time_limit: "Vaqt chegarasi", r_min: "{0} daqiqa", r_min_short: "daq",
+    r_furigana: "Furigana", fg_all: "Hammasi", fg_exam: "Imtihondagidek", fg_none: "Yo'q",
+    fg_hint: "Imtihondagidek — o'rganilgan 112 ta kanji ustida furigana yozilmaydi, qolganlarida yoziladi.",
+    r_listen: "Tinglash rejimi", r_listen_d: "Matn yashiriladi — avval tinglab tushunishga harakat qiling (faqat savol-javob matnlarida)",
+    r_exam: "Imtihon simulyatsiyasi", r_exam_d: "Imtihondagidek: tasodifiy 2 ta matn — biri bo'sh joyni to'ldirish, biri savol-javob, bitta umumiy vaqt bilan.",
+    r_random: "Tasodifiy matn", r_text_n: "{0}-matn", r_cloze: "Bo'sh joyni to'ldirish", r_qa: "Savol-javob", r_tasks: "{0} ta topshiriq",
+    r_best: "Eng yaxshi: {0}%", r_new: "Hali o'qilmagan", r_bank: "So'zlar", r_bank_hint: "bo'sh joyni bosing, keyin mos so'zni tanlang (har biri bir marta)",
+    r_bank_reuse: "bo'sh joyni bosing, keyin mos so'zni tanlang (so'zlar takrorlanishi mumkin)", r_true: "To'g'ri", r_false: "Noto'g'ri",
+    r_submit: "Tekshirish", r_answered: "Javob berildi: {0}/{1}", r_unanswered: "{0} ta topshiriq javobsiz qoldi. Baribir tekshirasizmi?",
+    r_leave: "Testdan chiqasizmi? Javoblar saqlanmaydi.", r_timeup: "Vaqt tugadi! Javoblar avtomatik tekshirildi.", r_play: "Tinglash",
+    r_hidden: "Matn yashirilgan. ▶ Tinglash tugmasini bosing va savollarga javob bering.", r_show_text: "Matnni ko'rsatish",
+    r_listen_all: "Matnni tinglash", r_translation: "Gapma-gap tarjima", r_your: "Siz", r_correct_ans: "To'g'ri javob", r_no_answer: "javob berilmagan",
+    r_sent_n: "{0}-gap:", r_time_used: "vaqt {0} / {1} daq", r_other: "Boshqa matn",
     theme_dark: "Tungi rejim", theme_light: "Kunduzgi rejim",
     lang_quiz_confirm: "Til o'zgardi. Testni yangi tilda qaytadan boshlaysizmi? (Joriy javoblar saqlanmaydi)",
     account_deleted: "Bu akkaunt o'chirilgan. Yangi login bilan ro'yxatdan o'ting.", account_blocked: "Akkauntingiz admin tomonidan bloklangan.",
@@ -169,6 +183,20 @@ const D = {
     study_sub: "Tap a kanji to see its picture, readings, an example and a memory tip. Hide parts to test yourself.",
     picture: "Picture", in_mistake_list: "in mistake list", you_stats: "Your stats",
     page_not_found: "Page not found.", error_happened: "An error occurred",
+    nav_read: "Reading", read_title: "Reading comprehension", read_sub: "Short exam-style texts (lessons 1–9): read, do the tasks, then see a sentence-by-sentence translation and the answers.",
+    r_done: "texts read", r_avg: "average score", r_time_limit: "Time limit", r_min: "{0} min", r_min_short: "min",
+    r_furigana: "Furigana", fg_all: "All", fg_exam: "Like the exam", fg_none: "None",
+    fg_hint: "Like the exam — no furigana over the 112 kanji you've learned, furigana over the rest.",
+    r_listen: "Listening mode", r_listen_d: "The text is hidden — try to understand it by listening first (question-and-answer texts only)",
+    r_exam: "Exam simulation", r_exam_d: "Like the real test: 2 random texts — one fill-in-the-blanks, one question-and-answer — with a single timer.",
+    r_random: "Random text", r_text_n: "Text {0}", r_cloze: "Fill in the blanks", r_qa: "Questions", r_tasks: "{0} tasks",
+    r_best: "Best: {0}%", r_new: "Not read yet", r_bank: "Words", r_bank_hint: "tap a blank, then pick the right word (each used once)",
+    r_bank_reuse: "tap a blank, then pick the right word (words can repeat)", r_true: "True", r_false: "False",
+    r_submit: "Check", r_answered: "Answered: {0}/{1}", r_unanswered: "{0} tasks are unanswered. Check anyway?",
+    r_leave: "Leave the test? Your answers won't be saved.", r_timeup: "Time's up! Your answers were checked automatically.", r_play: "Listen",
+    r_hidden: "The text is hidden. Press ▶ Listen and answer the questions.", r_show_text: "Show text",
+    r_listen_all: "Listen to the text", r_translation: "Sentence-by-sentence translation", r_your: "You", r_correct_ans: "Correct answer", r_no_answer: "no answer",
+    r_sent_n: "Sentence {0}:", r_time_used: "time {0} / {1} min", r_other: "Another text",
     theme_dark: "Night mode", theme_light: "Day mode",
     lang_quiz_confirm: "Language changed. Restart the test in the new language? (Current answers will not be saved)",
     account_deleted: "This account has been deleted. Sign up with a new username.", account_blocked: "Your account has been blocked by the admin.",
@@ -260,6 +288,20 @@ const D = {
     study_sub: "Нажмите на кандзи — появятся картинка, чтения, пример и подсказка для запоминания. Скрывайте части, чтобы проверить себя.",
     picture: "Картинка", in_mistake_list: "в списке ошибок", you_stats: "Ваша статистика",
     page_not_found: "Страница не найдена.", error_happened: "Произошла ошибка",
+    nav_read: "Чтение", read_title: "Чтение и понимание", read_sub: "Короткие тексты как на экзамене (уроки 1–9): прочитайте, выполните задания и посмотрите перевод по предложениям и ответы.",
+    r_done: "текстов прочитано", r_avg: "средний результат", r_time_limit: "Лимит времени", r_min: "{0} мин", r_min_short: "мин",
+    r_furigana: "Фуригана", fg_all: "Везде", fg_exam: "Как на экзамене", fg_none: "Нет",
+    fg_hint: "Как на экзамене — над 112 изученными кандзи фуригана нет, над остальными есть.",
+    r_listen: "Режим аудирования", r_listen_d: "Текст скрыт — сначала попробуйте понять его на слух (только тексты с вопросами)",
+    r_exam: "Симуляция экзамена", r_exam_d: "Как на настоящем тесте: 2 случайных текста — один с пропусками, один с вопросами, общий таймер.",
+    r_random: "Случайный текст", r_text_n: "Текст {0}", r_cloze: "Заполните пропуски", r_qa: "Вопросы", r_tasks: "заданий: {0}",
+    r_best: "Лучший: {0}%", r_new: "Ещё не читали", r_bank: "Слова", r_bank_hint: "нажмите на пропуск, затем выберите слово (каждое один раз)",
+    r_bank_reuse: "нажмите на пропуск, затем выберите слово (слова могут повторяться)", r_true: "Верно", r_false: "Неверно",
+    r_submit: "Проверить", r_answered: "Отвечено: {0}/{1}", r_unanswered: "Без ответа заданий: {0}. Всё равно проверить?",
+    r_leave: "Выйти из теста? Ответы не сохранятся.", r_timeup: "Время вышло! Ответы проверены автоматически.", r_play: "Слушать",
+    r_hidden: "Текст скрыт. Нажмите ▶ Слушать и ответьте на вопросы.", r_show_text: "Показать текст",
+    r_listen_all: "Прослушать текст", r_translation: "Перевод по предложениям", r_your: "Вы", r_correct_ans: "Правильный ответ", r_no_answer: "нет ответа",
+    r_sent_n: "Предложение {0}:", r_time_used: "время {0} / {1} мин", r_other: "Другой текст",
     theme_dark: "Ночной режим", theme_light: "Дневной режим",
     lang_quiz_confirm: "Язык изменён. Начать тест заново на новом языке? (Текущие ответы не сохранятся)",
     account_deleted: "Этот аккаунт удалён. Зарегистрируйтесь с новым логином.", account_blocked: "Ваш аккаунт заблокирован админом.",

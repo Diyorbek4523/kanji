@@ -8,6 +8,7 @@
 - Unit tanlash, xatolar ustida ishlash, natijalar tarixi, reyting
 - **Lug'at** (1–9 mavzu, 356 so'z): so'z → ma'no, ma'no → so'z, kanji → o'qilishi, klaviaturada yozib javob
 - **Gaplar** (1–9 mavzu, 253 gap): tarjima (variantli va yozma), so'zlarni tartiblash, bo'sh joyni to'ldirish, har bir gap uchun grammatik izoh
+- **O'qib tushunish** (読解): 10 ta matn (bo'sh joyni to'ldirish va savol-javob), vaqt chegarasi 5/8/10/15 daqiqa, imtihon simulyatsiyasi, furigana rejimlari, tinglash rejimi, natijada gapma-gap tarjima
 - Ichki hiragana/katakana klaviatura (゛ ゜ 小, きゃ/きって kabi birikmalar) va lotin harflardan avtomatik kana
 - Har kim o'z login-paroli bilan kiradi; admin panel
 
