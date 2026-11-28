@@ -1,8 +1,8 @@
 // O'qib tushunish (読解) bo'limi: matnlar ro'yxati, vaqtli test, natija (gapma-gap tarjima bilan).
 import { doc, getDoc, collection, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { READINGS, RMAP, qCount } from "./reading-data.js?v=11";
-import { KANJI } from "./kanji-data.js?v=11";
-import { t, LANG } from "./i18n.js?v=11";
+import { READINGS, RMAP, qCount } from "./reading-data.js?v=12";
+import { KANJI } from "./kanji-data.js?v=12";
+import { t, LANG } from "./i18n.js?v=12";
 
 let C;
 export function initReading(ctx) { C = ctx; }
@@ -16,7 +16,9 @@ const tr = arr => arr[li() - 1] || arr[0];          // q.tr: [uz, en, ru]
 const title = r => r.title[li()] || r.title[1];      // r.title: [jp, uz, en, ru]
 const LIMITS = [5, 8, 10, 15];
 const FG = ["all", "exam", "none"];
-const KSET = new Set(KANJI.map(k => k.k));
+// 1–5 unit kanjilari o'qilishisiz yoziladi, qolganlari ustida furigana
+const KNOWN_UNITS = 5;
+const KSET = new Set(KANJI.filter(k => k.u <= KNOWN_UNITS).map(k => k.k));
 const pref = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -101,7 +103,7 @@ export async function viewReadHome() {
   <div class="rgrid">${READINGS.map((r, i) => { const s = rs[r.id]; return `
     <a class="card rcard" href="#/rquiz?ids=${r.id}" data-id="${r.id}">
       <div class="rc-top"><span class="rc-n">${t("r_text_n", i + 1)}</span><span class="rc-star">${"★".repeat(r.star)}<i>${"★".repeat(3 - r.star)}</i></span></div>
-      <div class="rc-title jp-s">${rubyHTML(r.title[0])}</div>
+      <div class="rc-title jp-s rtext-area fg-${fg}">${rubyHTML(r.title[0])}</div>
       <div class="rc-tr muted">${esc(title(r))}</div>
       <div class="rc-meta"><span class="tag">${r.type === "cloze" ? t("r_cloze") : t("r_qa")}</span><span class="muted small">${t("lessons_n", r.lv)} · ${t("r_tasks", qCount(r))}</span></div>
       <div class="rc-best">${s ? `<span class="score s${Math.min(3, Math.floor(s.best / 25))}">${t("r_best", s.best)}</span><span class="muted small">× ${s.n}</span>` : `<span class="muted small">${t("r_new")}</span>`}</div>
@@ -137,7 +139,7 @@ export function viewReadQuiz(params) {
     return `
     <section class="card rtext">
       <div class="rt-head"><div><span class="rc-n">${texts.length > 1 ? t("r_text_n", i + 1) + " · " : ""}${r.type === "cloze" ? t("r_cloze") : t("r_qa")}</span>
-        <h2 class="jp-s">${rubyHTML(r.title[0])}</h2></div>
+        <h2 class="jp-s rtext-area fg-${fg}">${rubyHTML(r.title[0])}</h2></div>
         ${hideText ? listenBtn(r.s.map(([jp]) => kanaOf(jp)).join("\n"), "▶ " + t("r_play")) : ""}</div>
       ${hideText ? `<div class="r-hidden"><p class="muted">🎧 ${t("r_hidden")}</p><button class="btn sm ghost" data-show="${r.id}">${t("r_show_text")}</button></div>` : ""}
       <div class="rtext-area fg-${fg}" id="txt-${r.id}" ${hideText ? "hidden" : ""}>${body}</div>
@@ -310,7 +312,7 @@ export function viewReadResult(uid, a, usnap, ctx) {
     return `
     <section class="card rtext rres">
       <div class="rt-head"><div><span class="rc-n">${r.type === "cloze" ? t("r_cloze") : t("r_qa")} · ${t("lessons_n", r.lv)}</span>
-        <h2 class="jp-s">${rubyHTML(r.title[0])} <small class="muted">— ${esc(title(r))}</small></h2></div>
+        <h2 class="jp-s rtext-area fg-${fg}">${rubyHTML(r.title[0])} <small class="muted">— ${esc(title(r))}</small></h2></div>
         <div class="rt-score"><span class="score s${Math.min(3, Math.floor(pct(okN, mineN) / 25))}">${okN}/${mineN}</span>${listenBtn(fullKana, "🔊 " + t("r_listen_all"))}</div></div>
       <div class="rtext-area fg-${fg}">${r.s.map(([jp], i) => `<span class="rs ${evAll.has(i + 1) ? "ev" : ""}">${evAll.has(i + 1) ? `<sup class="sn">${i + 1}</sup>` : ""}${sentHTML(jp, blankRes)}</span>`).join(" ")}</div>
       ${r.type === "qa" ? `<div class="rqs res rtext-area fg-${fg}">${r.q.map((q, j) => { const x = A[`${r.id}:${j}`] || {}; const has = x.v !== null && x.v !== undefined;

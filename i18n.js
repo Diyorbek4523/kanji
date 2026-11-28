@@ -1,9 +1,9 @@
 // Tarjimalar: o'zbek (uz), ingliz (en), rus (ru). Til tanlovi brauzerda saqlanadi.
-import { KANJI } from "./kanji-data.js?v=11";
-import { VOCAB } from "./vocab-data.js?v=11";
-import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=11";
-import { CONTENT_EN } from "./content-en.js?v=11";
-import { CONTENT_RU } from "./content-ru.js?v=11";
+import { KANJI } from "./kanji-data.js?v=12";
+import { VOCAB } from "./vocab-data.js?v=12";
+import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=12";
+import { CONTENT_EN } from "./content-en.js?v=12";
+import { CONTENT_RU } from "./content-ru.js?v=12";
 
 export const LANGS = ["uz", "en", "ru"];
 let lang = (() => {
@@ -79,8 +79,8 @@ const D = {
     page_not_found: "Sahifa topilmadi.", error_happened: "Xatolik yuz berdi",
     nav_read: "O'qish", read_title: "O'qib tushunish", read_sub: "Imtihondagidek qisqa matnlar (1–9 mavzu): o'qing, topshiriqni bajaring, oxirida gapma-gap tarjima va javoblarni ko'ring.",
     r_done: "o'qilgan matn", r_avg: "o'rtacha natija", r_time_limit: "Vaqt chegarasi", r_min: "{0} daqiqa", r_min_short: "daq",
-    r_furigana: "Furigana", fg_all: "Hammasi", fg_exam: "Imtihondagidek", fg_none: "Yo'q",
-    fg_hint: "Imtihondagidek — o'rganilgan 112 ta kanji ustida furigana yozilmaydi, qolganlarida yoziladi.",
+    r_furigana: "Furigana", fg_all: "Hammasi", fg_exam: "1–5 unitsiz", fg_none: "Yo'q",
+    fg_hint: "1–5 unit kanjilari o'qilishisiz yoziladi, qolgan kanjilar ustida o'qilishi (furigana) beriladi.",
     r_listen: "Tinglash rejimi", r_listen_d: "Matn yashiriladi — avval tinglab tushunishga harakat qiling (faqat savol-javob matnlarida)",
     r_exam: "Imtihon simulyatsiyasi", r_exam_d: "Imtihondagidek: tasodifiy 2 ta matn — biri bo'sh joyni to'ldirish, biri savol-javob, bitta umumiy vaqt bilan.",
     r_random: "Tasodifiy matn", r_text_n: "{0}-matn", r_cloze: "Bo'sh joyni to'ldirish", r_qa: "Savol-javob", r_tasks: "{0} ta topshiriq",
@@ -185,8 +185,8 @@ const D = {
     page_not_found: "Page not found.", error_happened: "An error occurred",
     nav_read: "Reading", read_title: "Reading comprehension", read_sub: "Short exam-style texts (lessons 1–9): read, do the tasks, then see a sentence-by-sentence translation and the answers.",
     r_done: "texts read", r_avg: "average score", r_time_limit: "Time limit", r_min: "{0} min", r_min_short: "min",
-    r_furigana: "Furigana", fg_all: "All", fg_exam: "Like the exam", fg_none: "None",
-    fg_hint: "Like the exam — no furigana over the 112 kanji you've learned, furigana over the rest.",
+    r_furigana: "Furigana", fg_all: "All", fg_exam: "Except units 1–5", fg_none: "None",
+    fg_hint: "Kanji from units 1–5 are shown without readings; all other kanji get furigana.",
     r_listen: "Listening mode", r_listen_d: "The text is hidden — try to understand it by listening first (question-and-answer texts only)",
     r_exam: "Exam simulation", r_exam_d: "Like the real test: 2 random texts — one fill-in-the-blanks, one question-and-answer — with a single timer.",
     r_random: "Random text", r_text_n: "Text {0}", r_cloze: "Fill in the blanks", r_qa: "Questions", r_tasks: "{0} tasks",
@@ -290,8 +290,8 @@ const D = {
     page_not_found: "Страница не найдена.", error_happened: "Произошла ошибка",
     nav_read: "Чтение", read_title: "Чтение и понимание", read_sub: "Короткие тексты как на экзамене (уроки 1–9): прочитайте, выполните задания и посмотрите перевод по предложениям и ответы.",
     r_done: "текстов прочитано", r_avg: "средний результат", r_time_limit: "Лимит времени", r_min: "{0} мин", r_min_short: "мин",
-    r_furigana: "Фуригана", fg_all: "Везде", fg_exam: "Как на экзамене", fg_none: "Нет",
-    fg_hint: "Как на экзамене — над 112 изученными кандзи фуригана нет, над остальными есть.",
+    r_furigana: "Фуригана", fg_all: "Везде", fg_exam: "Кроме юнитов 1–5", fg_none: "Нет",
+    fg_hint: "Кандзи из юнитов 1–5 даются без чтения, над остальными — фуригана.",
     r_listen: "Режим аудирования", r_listen_d: "Текст скрыт — сначала попробуйте понять его на слух (только тексты с вопросами)",
     r_exam: "Симуляция экзамена", r_exam_d: "Как на настоящем тесте: 2 случайных текста — один с пропусками, один с вопросами, общий таймер.",
     r_random: "Случайный текст", r_text_n: "Текст {0}", r_cloze: "Заполните пропуски", r_qa: "Вопросы", r_tasks: "заданий: {0}",

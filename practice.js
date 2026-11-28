@@ -2,10 +2,10 @@
 import {
   doc, getDoc, collection, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { VOCAB, LESSONS } from "./vocab-data.js?v=11";
-import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=11";
-import { attachKana, normJP, toHira } from "./kana.js?v=11";
-import { t } from "./i18n.js?v=11";
+import { VOCAB, LESSONS } from "./vocab-data.js?v=12";
+import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=12";
+import { attachKana, normJP, toHira } from "./kana.js?v=12";
+import { t } from "./i18n.js?v=12";
 
 let C; // app.js dan beriladigan yordamchilar
 export function initPractice(ctx) { C = ctx; }
