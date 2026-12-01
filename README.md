@@ -1,4 +1,6 @@
-# Kanji Dojo
+# MIRAI 未来 — Japanese Learning Platform
+
+> Learn Japanese. Build Your Mirai.
 
 112 ta kanji (ユニット 1–10) ni yodlash va test qilish sayti.
 

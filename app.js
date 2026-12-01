@@ -1,4 +1,4 @@
-// Kanji Dojo — GitHub Pages + Firebase (Auth + Firestore)
+// MIRAI 未来 — GitHub Pages + Firebase (Auth + Firestore)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -8,11 +8,11 @@ import {
 import {
   getFirestore, doc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=13";
-import { KANJI } from "./kanji-data.js?v=13";
-import { t, LANG, LANGS, setLang } from "./i18n.js?v=13";
-import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=13";
-import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=13";
+import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=14";
+import { KANJI } from "./kanji-data.js?v=14";
+import { t, LANG, LANGS, setLang } from "./i18n.js?v=14";
+import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=14";
+import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=14";
 
 // ---------------- Sozlamalar ----------------
 const MASTER_STREAK = 3;   // ketma-ket 3 marta to'g'ri = o'zlashtirilgan
@@ -134,12 +134,44 @@ function addEyes(root) {
 const loading = () => { app.innerHTML = `<div class="card narrow center"><div class="big-kanji spin">待</div><p class="muted">${t("loading")}</p></div>`; };
 const errorPage = (msg, k = "無") => page(`<div class="card narrow center"><div class="big-kanji">${k}</div><p>${esc(msg)}</p><a class="btn" href="#/">${t("to_home")}</a></div>`);
 
+// ---------------- Brend: MIRAI 未来 ----------------
+const TORII = `<path d="M8 24Q50 35 92 24L90 33Q50 42 10 33Z"/><rect x="17" y="46" width="66" height="7" rx="1"/><path d="M27 35h9l1.5 50h-12z"/><path d="M64 35h9l1.5 50h-12z"/><rect x="46.5" y="36" width="7" height="11"/>`;
+// sakura guli (5 gulbarg)
+const flower = (x, y, r, rot = 0, o = 1) => `<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${o}">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="${-r * .62}" rx="${r * .52}" ry="${r * .66}" transform="rotate(${a})" fill="#F4C9CF"/>`).join("")}<circle r="${r * .28}" fill="#D9707F"/></g>`;
+const HERO_SVG = `<svg class="hero-svg" viewBox="0 0 600 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2440"/><stop offset=".45" stop-color="#6E4A6A"/><stop offset=".78" stop-color="#D99A97"/><stop offset="1" stop-color="#F1D6CB"/></linearGradient>
+    <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4262"/><stop offset="1" stop-color="#2E2A40"/></linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F6EF" stop-opacity="0"/><stop offset="1" stop-color="#F8F6EF"/></linearGradient>
+  </defs>
+  <rect width="600" height="470" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".7"><circle cx="80" cy="60" r="1.4"/><circle cx="520" cy="40" r="1.2"/><circle cx="450" cy="95" r="1"/><circle cx="150" cy="120" r="1"/><circle cx="560" cy="150" r="1.3"/></g>
+  <circle cx="300" cy="262" r="104" fill="#D73A31"/>
+  <g fill="#F8F6EF" transform="translate(220 192) scale(1.6)">${TORII}</g>
+  <path d="M455 470L560 392L650 450V470Z" fill="#5A4E6C" opacity=".55"/><path d="M-40 470L60 405L150 470Z" fill="#5A4E6C" opacity=".45"/>
+  <path d="M50 480L248 356Q300 341 352 356L550 480Z" fill="url(#fuji)"/>
+  <path d="M248 356Q300 341 352 356L384 377L362 372L342 389L321 374L300 391L279 374L258 389L238 372L216 377Z" fill="#F8F6EF"/>
+  <rect y="405" width="600" height="65" fill="url(#mist)"/>
+  <path d="M-10 18C40 28 80 50 110 90M50 32C60 62 58 92 48 120M110 90C120 110 122 130 118 150" stroke="#4A3430" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${flower(110, 90, 13, 10)}${flower(84, 62, 11, 40)}${flower(48, 120, 12, 5)}${flower(118, 150, 11, 25)}${flower(30, 40, 10, 60)}${flower(60, 88, 9, 15, .9)}
+  <path d="M610 300C565 292 528 272 500 240M548 280C556 252 553 232 543 217" stroke="#4A3430" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${flower(502, 242, 11, 20)}${flower(542, 218, 10, 50)}${flower(568, 292, 11, 0)}${flower(528, 268, 8, 35, .9)}
+  ${flower(420, 150, 5, 30, .8)}${flower(175, 200, 4, 10, .7)}${flower(445, 330, 4, 70, .7)}${flower(150, 290, 5, 45, .75)}
+</svg>`;
+
 // ---------------- Kirish / ro'yxatdan o'tish ----------------
 function viewAuth(mode) {
   const reg = mode === "register";
   page(`
   <div class="auth">
-    <div class="auth-art" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>山</span><span>川</span></div>
+    <div class="auth-hero">
+      ${HERO_SVG}
+      <div class="ah-brand">
+        <div class="ah-logo"><span class="ah-name">MIRAI</span><span class="ah-bar"></span><span class="ah-jp">未来</span></div>
+        <div class="ah-sub">JAPANESE LEARNING PLATFORM</div>
+      </div>
+      <div class="ah-tag"><span class="ah-pill">🌸 Learn Japanese. Build Your Mirai.</span></div>
+    </div>
     <form class="card auth-card" id="authf">
       <h1>${reg ? t("register") : t("login")}</h1>
       <p class="muted">${reg ? t("register_sub") : t("login_sub")}</p>

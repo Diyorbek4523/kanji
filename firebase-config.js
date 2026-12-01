@@ -11,4 +11,4 @@ export const firebaseConfig = {
 
 // Shu login bilan ro'yxatdan o'tgan odam avtomatik admin bo'ladi (firestore.rules da ham shu nom yozilgan).
 export const ADMIN_USERNAME = "kenjayev";
-export const SITE_NAME = "Kanji Dojo";
+export const SITE_NAME = "MIRAI 未来 — Japanese Learning Platform";
