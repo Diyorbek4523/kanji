@@ -535,3 +535,9 @@ ruby rt{font-size:.5em;color:var(--ink2);font-weight:500;letter-spacing:0}
   .nav::-webkit-scrollbar{display:none}
   .nav a{white-space:nowrap}
 }
+/* parol: ko'zcha tugmasi */
+.pw-wrap{position:relative;display:block;margin-top:5px}
+.pw-wrap input{margin-top:0!important;padding-right:46px!important}
+.pw-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--ink2);cursor:pointer;padding:7px;border-radius:8px;display:grid;place-items:center}
+.pw-eye:hover{background:var(--paper2);color:var(--ink)}
+.pw-eye.on{color:var(--red)}

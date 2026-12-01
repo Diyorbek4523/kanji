@@ -1,5 +1,5 @@
 // Romaji → kana konvertor va ekrandagi hiragana/katakana klaviatura.
-import { t } from "./i18n.js?v=12";
+import { t } from "./i18n.js?v=13";
 
 // ---------- Romaji jadvali ----------
 const T = {};
@@ -173,6 +173,6 @@ export function normJP(s) {
     .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .replace(/[Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .toLowerCase()
-    .replace(/[\s　、。，．,.！？!?「」『』“”"'・\-－〜~…]/g, "")
+    .replace(/[\s　、。，．,.！？!?「」『』“”"'・\-－〜～~…]/g, "")
     .replace(/[―‐]/g, "ー");
 }

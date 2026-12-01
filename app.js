@@ -8,11 +8,11 @@ import {
 import {
   getFirestore, doc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=12";
-import { KANJI } from "./kanji-data.js?v=12";
-import { t, LANG, LANGS, setLang } from "./i18n.js?v=12";
-import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=12";
-import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=12";
+import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=13";
+import { KANJI } from "./kanji-data.js?v=13";
+import { t, LANG, LANGS, setLang } from "./i18n.js?v=13";
+import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=13";
+import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=13";
 
 // ---------------- Sozlamalar ----------------
 const MASTER_STREAK = 3;   // ketma-ket 3 marta to'g'ri = o'zlashtirilgan
@@ -109,7 +109,27 @@ function page(html, active) {
   const f = flashMsg ? `<div class="flash ${flashMsg.cat}">${esc(flashMsg.m)}</div>` : "";
   flashMsg = null;
   app.innerHTML = f + html;
+  addEyes(app);
   window.scrollTo(0, 0);
+}
+// Parol maydonlariga 👁 tugmasi: bosilsa yozilgan parol ko'rinadi
+const EYE = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const EYE_OFF = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+function addEyes(root) {
+  root.querySelectorAll("input[type=password]").forEach(inp => {
+    const w = document.createElement("span"); w.className = "pw-wrap";
+    inp.replaceWith(w); w.append(inp);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pw-eye"; b.innerHTML = EYE; b.title = t("pw_show"); b.setAttribute("aria-label", t("pw_show"));
+    b.onclick = e => {
+      e.preventDefault();
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      b.innerHTML = show ? EYE_OFF : EYE; b.title = t(show ? "pw_hide" : "pw_show"); b.setAttribute("aria-label", b.title);
+      b.classList.toggle("on", show);
+    };
+    w.append(b);
+  });
 }
 const loading = () => { app.innerHTML = `<div class="card narrow center"><div class="big-kanji spin">待</div><p class="muted">${t("loading")}</p></div>`; };
 const errorPage = (msg, k = "無") => page(`<div class="card narrow center"><div class="big-kanji">${k}</div><p>${esc(msg)}</p><a class="btn" href="#/">${t("to_home")}</a></div>`);

@@ -918,7 +918,54 @@ export const CONTENT_EN = {
 "9:から": "because; from",
 "9:どうして": "why",
 "9:ざんねんですね": "That's a pity.",
-"9:すみません": "Excuse me / I'm sorry"
+"9:すみません": "Excuse me / I'm sorry",
+"10:います": "there is, be (living things)",
+"10:あります": "there is, be (inanimate things)",
+"10:いろいろ": "various",
+"10:おとこの ひと": "man",
+"10:おんなの ひと": "woman",
+"10:おとこの こ": "boy",
+"10:おんなの こ": "girl",
+"10:いぬ": "dog",
+"10:ねこ": "cat",
+"10:き": "tree",
+"10:もの": "thing, object",
+"10:フィルム": "film (for a camera)",
+"10:でんち": "battery",
+"10:はこ": "box",
+"10:スイッチ": "switch",
+"10:れいぞうこ": "refrigerator",
+"10:テーブル": "table",
+"10:ベッド": "bed",
+"10:たな": "shelf",
+"10:ドア": "door",
+"10:まど": "window",
+"10:ポスト": "postbox",
+"10:ビル": "building",
+"10:こうえん": "park",
+"10:きっさてん": "café, coffee shop",
+"10:ほんや": "bookshop",
+"10:～や": "~ shop",
+"10:のりば": "stop, platform (taxi, bus, train)",
+"10:けん": "prefecture",
+"10:うえ": "on, above, over",
+"10:した": "under, below",
+"10:まえ": "front",
+"10:うしろ": "back, behind",
+"10:みぎ": "right",
+"10:ひだり": "left",
+"10:なか": "in, inside",
+"10:そと": "outside",
+"10:となり": "next to, next door",
+"10:ちかく": "near, vicinity",
+"10:あいだ": "between",
+"10:や": "~ and ~ (and so on)",
+"10:いちばん": "the most ~ (いちばん うえ — the very top)",
+"10:～だんめ": "the ~th shelf / row",
+"10:どうも すみません": "Thank you very much",
+"10:チリソース": "chili sauce",
+"10:おく": "the back, the far end",
+"10:スパイス・コーナー": "spice corner"
 },
 "sent": {
 "w1-1q": "Are you Mr. Miller?",
@@ -1173,7 +1220,47 @@ export const CONTENT_EN = {
 "x9-39": "What kind of drinks do you like?",
 "x9-40": "I like tea.",
 "x9-41": "My child likes songs.",
-"x9-42": "Is this letter hiragana or katakana?"
+"x9-42": "Is this letter hiragana or katakana?",
+"x10-1": "There's a man over there.",
+"x10-2": "There's a postbox over there.",
+"x10-3": "There's a photo on the desk.",
+"x10-4": "What is in the box?",
+"x10-5": "There are batteries.",
+"x10-6": "Who is in the park?",
+"x10-7": "There's a girl.",
+"x10-8": "Where is Mr. Miller?",
+"x10-9": "He's in the meeting room.",
+"x10-10": "Where is the post office?",
+"x10-11": "It's near the station.",
+"x10-12": "The bookshop is between the bank and the supermarket.",
+"x10-13": "There are eggs, milk and so on in the fridge.",
+"x10-14": "The dog is in front of the door.",
+"x10-15": "The cat is on the bed.",
+"x10-16": "The postbox is in front of the building.",
+"x10-17": "The café is next to the bookshop.",
+"x10-18": "There's a bag under the table.",
+"x10-19": "There's a child behind the tree.",
+"x10-20": "There's a tree outside the window.",
+"x10-21": "There's a box on the very top of the shelf.",
+"x10-22": "Where is the chili sauce?",
+"x10-23": "It's on the 3rd shelf of the spice corner.",
+"x10-24": "I see. Thank you very much.",
+"x10-25": "There's a fridge at the back.",
+"x10-26": "There are various things in the room.",
+"x10-27": "There's film, batteries and so on in the box.",
+"x10-28": "There are dogs, cats and so on in the park.",
+"x10-29": "My house is near the park.",
+"x10-30": "The stop is to the right of the building.",
+"x10-31": "The switch is to the left of the door.",
+"x10-32": "There's nobody in the classroom.",
+"x10-33": "There's nothing in the box.",
+"x10-34": "Karina is in the classroom.",
+"x10-35": "Tokyo Disneyland is in Chiba Prefecture.",
+"x10-36": "There's a boy and a girl.",
+"x10-37": "There are various books in the bookshop.",
+"x10-38": "There's a café next to the department store.",
+"x10-39": "Is there a bookshop in that building?",
+"x10-40": "No, there isn't."
 },
 "gram": {
 "1a": [
@@ -1399,6 +1486,30 @@ export const CONTENT_EN = {
 "9e": [
 "S1 から、S2 ／ どうして ～か",
 "から — reason: \"because S1, S2\". どうして — \"why?\"; the answer ends with ～から: ようじが ありますから."
+],
+"10a": [
+"います ／ あります",
+"Both mean \"there is / be\": います for living things (people, animals), あります for inanimate things (objects, buildings, plants)."
+],
+"10b": [
+"Place に N が あります／います",
+"\"There is N in a place\" — introducing something new: place with に, thing with が. In questions: なにが／だれが."
+],
+"10c": [
+"N は Place に あります／います",
+"\"N is in a place\" — where a known thing is: starts with N は. Question: どこに ありますか. Short form: N は Place です."
+],
+"10d": [
+"N の うえ／した／まえ／うしろ／なか／そと／となり／ちかく／あいだ",
+"Position words are nouns: N の うえに — on N. あいだ: N1 と N2 の あいだ — between N1 and N2. いちばん うえ — the very top, ～だんめ — on the ~th shelf."
+],
+"10e": [
+"N1 や N2 (など)",
+"や lists some items, not all (と lists all): \"N1, N2 and so on\". など — \"etc.\"."
+],
+"10f": [
+"だれも／なにも + negative",
+"\"Nobody / nothing\": だれも いません, なにも ありません."
 ]
 }
 };

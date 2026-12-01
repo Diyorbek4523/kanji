@@ -2,10 +2,10 @@
 import {
   doc, getDoc, collection, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { VOCAB, LESSONS } from "./vocab-data.js?v=12";
-import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=12";
-import { attachKana, normJP, toHira } from "./kana.js?v=12";
-import { t } from "./i18n.js?v=12";
+import { VOCAB, LESSONS } from "./vocab-data.js?v=13";
+import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=13";
+import { attachKana, normJP, toHira } from "./kana.js?v=13";
+import { t } from "./i18n.js?v=13";
 
 let C; // app.js dan beriladigan yordamchilar
 export function initPractice(ctx) { C = ctx; }
@@ -30,7 +30,8 @@ const SYN = [["だれ", "どなた"], ["なん", "なに"], ["あのひと", "�
   ["ハンサム", "きれい", "すてき"], ["おもしろい", "たのしい"], ["あつい", "つめたい", "さむい"], ["どう", "どんな", "なん"], ["べんきょう", "べんきょうします"],
   ["しごと", "はたらきます"], ["たべもの", "ごはん"], ["ところ", "ここ"], ["げんき", "いい"], ["たかい", "おおきい"], ["ひくい", "ちいさい"], ["しずか", "ひま"],
   ["ごしゅじん", "おっと", "しゅじん"], ["おくさん", "つま", "かない"], ["チケット", "きっぷ"], ["ようじ", "しごと"], ["じ", "かんじ", "ひらがな", "かたかな", "ローマじ"],
-  ["よく", "たくさん"], ["すこし", "あまり", "だいたい"], ["りょうり", "たべもの", "ごはん"], ["うた", "おんがく", "カラオケ"]];
+  ["よく", "たくさん"], ["すこし", "あまり", "だいたい"], ["りょうり", "たべもの", "ごはん"], ["うた", "おんがく", "カラオケ"],
+  ["おく", "なか"], ["たな", "～だんめ"], ["ほんや", "～や"], ["ビル", "デパート"]];
 const synOf = kana => new Set(SYN.filter(g => g.includes(kana)).flat());
 
 const isKata = s => /^[゠-ヿー・]+$/.test(s);
@@ -39,11 +40,11 @@ const wordHTML = v => `<span class="w-kana">${esc(v.kana)}${v.na ? `<small class
 const altShown = v => v.alt.filter(a => !(v.na && a === v.kana + "な")); // avtomatik "...な" shaklini ko'rsatmaymiz
 
 // Gapni chiroyli ko'rsatish
-const PARTICLES = ["は", "も", "の", "を", "に", "へ", "で", "と", "が", "から", "まで"];
+const PARTICLES = ["は", "も", "の", "を", "に", "へ", "で", "と", "が", "や", "から", "まで"];
 const QWORDS = ["なん", "なに", "だれ", "どなた", "どこ", "どちら", "いつ", "いくら", "なんじ", "なんさい", "なんようび", "なんばん", "なんがい", "どう", "どんな", "どれ", "どうして"];
 const QSYN = { なん: ["なに"], なに: ["なん"], だれ: ["どなた"], どなた: ["だれ"], どこ: ["どちら"], どちら: ["どこ"] };
-const PEXCL = { は: ["も", "が"], も: ["は", "が"], が: ["は", "も"], を: ["は", "も"], に: ["へ", "と"], へ: ["に"], と: ["に"] };
-const PTAUGHT = { は: 1, も: 1, の: 1, に: 4, から: 4, まで: 4, と: 4, へ: 5, で: 5, を: 6, が: 9 };
+const PEXCL = { は: ["も", "が"], も: ["は", "が"], が: ["は", "も"], を: ["は", "も"], に: ["へ", "と"], へ: ["に"], と: ["に", "や"], や: ["と"] };
+const PTAUGHT = { は: 1, も: 1, の: 1, に: 4, から: 4, まで: 4, と: 4, へ: 5, で: 5, を: 6, が: 9, や: 10 };
 // Bo'laklar orasiga bo'sh joy: keyingi bo'lak yuklama yoki です/じゃ bo'lmasa (darslikdagidek: わたしは ときどき テニスを します。)
 export const jpText = chunks => chunks.map((c, i) => {
   const n = chunks[i + 1];
@@ -325,7 +326,7 @@ export async function viewVocabQuiz(params) {
   };
   const distractors = (v, keyFn, want) => {
     const syn = synOf(v.kana), used = new Set([keyFn(v)]), out = [];
-    const ok = c => c.id !== v.id && !syn.has(c.kana) && c.uz !== v.uz && !v.alt.includes(c.kana) && !used.has(keyFn(c)) && keyFn(c);
+    const ok = c => c.id !== v.id && c.kana !== v.kana && !syn.has(c.kana) && c.uz !== v.uz && !v.alt.includes(c.kana) && !used.has(keyFn(c)) && keyFn(c);
     const tryAdd = c => { if (out.length < want && ok(c)) { used.add(keyFn(c)); out.push(c); } };
     shuffle(VOCAB.filter(c => c.l === v.l)).slice(0, Math.ceil(want / 2)).forEach(tryAdd);
     shuffle(lessonPool).forEach(tryAdd);

@@ -1,9 +1,9 @@
 // Tarjimalar: o'zbek (uz), ingliz (en), rus (ru). Til tanlovi brauzerda saqlanadi.
-import { KANJI } from "./kanji-data.js?v=12";
-import { VOCAB } from "./vocab-data.js?v=12";
-import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=12";
-import { CONTENT_EN } from "./content-en.js?v=12";
-import { CONTENT_RU } from "./content-ru.js?v=12";
+import { KANJI } from "./kanji-data.js?v=13";
+import { VOCAB } from "./vocab-data.js?v=13";
+import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=13";
+import { CONTENT_EN } from "./content-en.js?v=13";
+import { CONTENT_RU } from "./content-ru.js?v=13";
 
 export const LANGS = ["uz", "en", "ru"];
 let lang = (() => {
@@ -91,6 +91,7 @@ const D = {
     r_hidden: "Matn yashirilgan. ▶ Tinglash tugmasini bosing va savollarga javob bering.", r_show_text: "Matnni ko'rsatish",
     r_listen_all: "Matnni tinglash", r_translation: "Gapma-gap tarjima", r_your: "Siz", r_correct_ans: "To'g'ri javob", r_no_answer: "javob berilmagan",
     r_sent_n: "{0}-gap:", r_time_used: "vaqt {0} / {1} daq", r_other: "Boshqa matn",
+    pw_show: "Parolni ko'rsatish", pw_hide: "Parolni yashirish",
     theme_dark: "Tungi rejim", theme_light: "Kunduzgi rejim",
     lang_quiz_confirm: "Til o'zgardi. Testni yangi tilda qaytadan boshlaysizmi? (Joriy javoblar saqlanmaydi)",
     account_deleted: "Bu akkaunt o'chirilgan. Yangi login bilan ro'yxatdan o'ting.", account_blocked: "Akkauntingiz admin tomonidan bloklangan.",
@@ -197,6 +198,7 @@ const D = {
     r_hidden: "The text is hidden. Press ▶ Listen and answer the questions.", r_show_text: "Show text",
     r_listen_all: "Listen to the text", r_translation: "Sentence-by-sentence translation", r_your: "You", r_correct_ans: "Correct answer", r_no_answer: "no answer",
     r_sent_n: "Sentence {0}:", r_time_used: "time {0} / {1} min", r_other: "Another text",
+    pw_show: "Show password", pw_hide: "Hide password",
     theme_dark: "Night mode", theme_light: "Day mode",
     lang_quiz_confirm: "Language changed. Restart the test in the new language? (Current answers will not be saved)",
     account_deleted: "This account has been deleted. Sign up with a new username.", account_blocked: "Your account has been blocked by the admin.",
@@ -302,6 +304,7 @@ const D = {
     r_hidden: "Текст скрыт. Нажмите ▶ Слушать и ответьте на вопросы.", r_show_text: "Показать текст",
     r_listen_all: "Прослушать текст", r_translation: "Перевод по предложениям", r_your: "Вы", r_correct_ans: "Правильный ответ", r_no_answer: "нет ответа",
     r_sent_n: "Предложение {0}:", r_time_used: "время {0} / {1} мин", r_other: "Другой текст",
+    pw_show: "Показать пароль", pw_hide: "Скрыть пароль",
     theme_dark: "Ночной режим", theme_light: "Дневной режим",
     lang_quiz_confirm: "Язык изменён. Начать тест заново на новом языке? (Текущие ответы не сохранятся)",
     account_deleted: "Этот аккаунт удалён. Зарегистрируйтесь с новым логином.", account_blocked: "Ваш аккаунт заблокирован админом.",

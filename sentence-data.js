@@ -1,4 +1,4 @@
-// Gaplar va grammatika: 1–9 mavzu.
+// Gaplar va grammatika: 1–10 mavzu.
 // Gap: [id, mavzu, "bo'laklar|bilan|ajratilgan", "o'zbekcha tarjima", [grammatika id], [muqobil to'g'ri tartiblar]]
 // "w" = Word fayldagi (darslik) gap, "x" = qo'shimcha gap (faqat shu mavzugacha bo'lgan so'zlardan).
 
@@ -76,6 +76,14 @@ export const GRAMMAR = {
     { id: "9c", p: "どんな N が すきですか", uz: "Turini so'rash: \"Qanday N ni yoqtirasiz?\" — javobda aniq nom aytiladi: サッカーが すきです.", ex: ["どんな スポーツが すきですか。……サッカーが すきです。"] },
     { id: "9d", p: "よく／だいたい／すこし／あまり／ぜんぜん", uz: "Daraja: よく わかります (yaxshi), だいたい (deyarli), すこし (ozgina); あまり (unchalik) va ぜんぜん (umuman) — faqat inkor bilan: ぜんぜん わかりません. Miqdor: たくさん あります (ko'p), すこし あります (oz).", ex: ["えいごが よく わかります。", "かんじが ぜんぜん わかりません。", "おかねが たくさん あります。"] },
     { id: "9e", p: "S1 から、S2 ／ どうして ～か", uz: "から — sabab: \"S1 bo'lgani uchun, S2\". どうして — \"nima uchun?\"; javob ～から bilan tugaydi: ようじが ありますから.", ex: ["じかんが ありませんから、しんぶんを よみません。", "どうして はやく かえりますか。……ようじが ありますから。"] },
+  ],
+  10: [
+    { id: "10a", p: "います ／ あります", uz: "Ikkalasi ham \"bor\": います — jonli narsalar uchun (odam, hayvon), あります — jonsiz narsalar uchun (buyum, bino, o'simlik).", ex: ["あそこに いぬが います。", "あそこに ポストが あります。"] },
+    { id: "10b", p: "Joy に N が あります／います", uz: "\"Joyda N bor\" — yangi narsa haqida xabar: joy に bilan, narsa が bilan. Savolda: なにが／だれが.", ex: ["こうえんに おとこの こが います。", "はこの なかに なにが ありますか。"] },
+    { id: "10c", p: "N は Joy に あります／います", uz: "\"N joyda\" — ma'lum narsaning qayerdaligi: N は bilan boshlanadi. Savolda: どこに ありますか. Qisqasi: N は Joy です.", ex: ["ミラーさんは かいぎしつに います。", "ゆうびんきょくは どこに ありますか。"] },
+    { id: "10d", p: "N の うえ／した／まえ／うしろ／なか／そと／となり／ちかく／あいだ", uz: "Joylashuv so'zlari ot hisoblanadi: N の うえに — N ning ustida. あいだ: N1 と N2 の あいだ — N1 va N2 orasida. いちばん うえ — eng yuqori, ～だんめ — ~qatorda.", ex: ["つくえの うえに しゃしんが あります。", "ほんやは ぎんこうと スーパーの あいだに あります。"] },
+    { id: "10e", p: "N1 や N2 (など)", uz: "や — sanab o'tish, lekin hammasi emas (と esa hammasini sanaydi): \"N1, N2 va boshqalar\". など — \"kabilar, va hokazo\".", ex: ["れいぞうこの なかに たまごや ぎゅうにゅうが あります。"] },
+    { id: "10f", p: "だれも／なにも ＋ inkor", uz: "\"Hech kim / hech narsa\": だれも いません, なにも ありません.", ex: ["きょうしつに だれも いません。", "はこの なかに なにも ありません。"] },
   ],
 };
 
@@ -348,6 +356,47 @@ const RAW = [
   ["x9-40", 9, "おちゃ|が|すき|です。", "Choyni yoqtiraman.", ["9b"]],
   ["x9-41", 9, "こども|は|うた|が|すき|です。", "Bolam qo'shiqni yaxshi ko'radi.", ["9b"]],
   ["x9-42", 9, "この|じ|は|ひらがな|ですか、|かたかな|ですか。", "Bu harf hiraganami yoki katakanami?", ["2d"]],
+  // ---------- 10-mavzu ----------
+  ["x10-1", 10, "あそこ|に|おとこの ひと|が|います。", "U yerda bir erkak kishi bor.", ["10a", "10b"]],
+  ["x10-2", 10, "あそこ|に|ポスト|が|あります。", "U yerda pochta qutisi bor.", ["10a", "10b"]],
+  ["x10-3", 10, "つくえ|の|うえ|に|しゃしん|が|あります。", "Stolning ustida surat bor.", ["10b", "10d"]],
+  ["x10-4", 10, "はこ|の|なか|に|なに|が|ありますか。", "Qutining ichida nima bor?", ["10b", "10d"]],
+  ["x10-5", 10, "でんち|が|あります。", "Batareya bor.", ["10a"]],
+  ["x10-6", 10, "こうえん|に|だれ|が|いますか。", "Bog'da kim bor?", ["10b"]],
+  ["x10-7", 10, "おんなの こ|が|います。", "Qiz bola bor.", ["10a"]],
+  ["x10-8", 10, "ミラーさん|は|どこ|に|いますか。", "Janob Miller qayerda?", ["10c"]],
+  ["x10-9", 10, "かいぎしつ|に|います。", "Majlislar xonasida.", ["10c"]],
+  ["x10-10", 10, "ゆうびんきょく|は|どこ|に|ありますか。", "Pochta qayerda joylashgan?", ["10c"]],
+  ["x10-11", 10, "えき|の|ちかく|に|あります。", "Vokzal yaqinida.", ["10c", "10d"]],
+  ["x10-12", 10, "ほんや|は|ぎんこう|と|スーパー|の|あいだ|に|あります。", "Kitob do'koni bank va supermarket orasida.", ["10c", "10d"], ["ほんや|は|スーパー|と|ぎんこう|の|あいだ|に|あります。"]],
+  ["x10-13", 10, "れいぞうこ|の|なか|に|たまご|や|ぎゅうにゅう|が|あります。", "Muzlatgichda tuxum, sut va boshqalar bor.", ["10b", "10e"], ["れいぞうこ|の|なか|に|ぎゅうにゅう|や|たまご|が|あります。"]],
+  ["x10-14", 10, "いぬ|は|ドア|の|まえ|に|います。", "It eshik oldida.", ["10c", "10d"]],
+  ["x10-15", 10, "ねこ|は|ベッド|の|うえ|に|います。", "Mushuk krovatning ustida.", ["10c", "10d"]],
+  ["x10-16", 10, "ポスト|は|ビル|の|まえ|に|あります。", "Pochta qutisi binoning oldida.", ["10c", "10d"]],
+  ["x10-17", 10, "きっさてん|は|ほんや|の|となり|に|あります。", "Qahvaxona kitob do'konining yonida.", ["10c", "10d"]],
+  ["x10-18", 10, "テーブル|の|した|に|かばん|が|あります。", "Stolning tagida sumka bor.", ["10b", "10d"]],
+  ["x10-19", 10, "き|の|うしろ|に|こども|が|います。", "Daraxtning orqasida bola bor.", ["10b", "10d"]],
+  ["x10-20", 10, "まど|の|そと|に|き|が|あります。", "Derazaning tashqarisida daraxt bor.", ["10b", "10d"]],
+  ["x10-21", 10, "たな|の|いちばん うえ|に|はこ|が|あります。", "Tokchaning eng yuqorisida quti bor.", ["10b", "10d"]],
+  ["x10-22", 10, "チリソース|は|どこ|に|ありますか。", "Chili sousi qayerda?", ["10c"]],
+  ["x10-23", 10, "スパイス・コーナー|の|3だんめ|に|あります。", "Ziravorlar bo'limining 3-tokchasida.", ["10c", "10d"]],
+  ["x10-24", 10, "そう|ですか。|どうも すみません。", "Shundaymi. Katta rahmat.", []],
+  ["x10-25", 10, "おく|に|れいぞうこ|が|あります。", "Ichkarida muzlatgich bor.", ["10b"]],
+  ["x10-26", 10, "へや|に|いろいろな|もの|が|あります。", "Xonada har xil narsalar bor.", ["10b"]],
+  ["x10-27", 10, "はこ|の|なか|に|フィルム|や|でんち|が|あります。", "Qutida fototasma, batareya va boshqalar bor.", ["10b", "10e"], ["はこ|の|なか|に|でんち|や|フィルム|が|あります。"]],
+  ["x10-28", 10, "こうえん|に|いぬ|や|ねこ|が|います。", "Bog'da itlar, mushuklar bor.", ["10b", "10e"], ["こうえん|に|ねこ|や|いぬ|が|います。"]],
+  ["x10-29", 10, "わたし|の|うち|は|こうえん|の|ちかく|に|あります。", "Mening uyim bog' yaqinida.", ["10c", "10d"]],
+  ["x10-30", 10, "のりば|は|ビル|の|みぎ|に|あります。", "Bekat binoning o'ng tomonida.", ["10c", "10d"]],
+  ["x10-31", 10, "スイッチ|は|ドア|の|ひだり|に|あります。", "Viklyuchatel eshikning chap tomonida.", ["10c", "10d"]],
+  ["x10-32", 10, "きょうしつ|に|だれ|も|いません。", "Sinfxonada hech kim yo'q.", ["10f"]],
+  ["x10-33", 10, "はこ|の|なか|に|なに|も|ありません。", "Qutining ichida hech narsa yo'q.", ["10f"]],
+  ["x10-34", 10, "カリナさん|は|きょうしつ|に|います。", "Karina sinfxonada.", ["10c"]],
+  ["x10-35", 10, "とうきょう ディズニーランド|は|ちば けん|に|あります。", "Tokio Disneylendi Chiba viloyatida joylashgan.", ["10c"]],
+  ["x10-36", 10, "おとこの こ|と|おんなの こ|が|います。", "O'g'il bola va qiz bola bor.", ["10a"], ["おんなの こ|と|おとこの こ|が|います。"]],
+  ["x10-37", 10, "ほんや|に|いろいろな|ほん|が|あります。", "Kitob do'konida har xil kitoblar bor.", ["10b"]],
+  ["x10-38", 10, "デパート|の|となり|に|きっさてん|が|あります。", "Univermagning yonida qahvaxona bor.", ["10b", "10d"]],
+  ["x10-39", 10, "あの|ビル|の|なか|に|ほんや|が|ありますか。", "Anavi binoning ichida kitob do'koni bormi?", ["10b", "10d"]],
+  ["x10-40", 10, "いいえ、|ありません。", "Yo'q, u yerda yo'q.", ["10a"]],
 ];
 
 export const SENTENCES = RAW.map(([id, l, jp, uz, g, alt]) => ({
