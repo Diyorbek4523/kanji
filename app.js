@@ -85,13 +85,13 @@ function overview(ks) {
 function renderHeader(active) {
   const me = S.profile;
   $("#nav").innerHTML = me ? `
-    <a href="#/" class="${active === "home" ? "on" : ""}">${t("nav_kanji")}</a>
-    <a href="#/vocab" class="${active === "vocab" ? "on" : ""}">${t("nav_vocab")}</a>
-    <a href="#/sent" class="${active === "sent" ? "on" : ""}">${t("nav_sent")}</a>
-    <a href="#/read" class="${active === "read" ? "on" : ""}">${t("nav_read")}</a>
-    <a href="#/study" class="${active === "study" ? "on" : ""}">${t("nav_study")}</a>
-    <a href="#/history" class="${active === "history" ? "on" : ""}">${t("nav_history")}</a>
-    ${me.isAdmin ? `<a href="#/admin" class="${active === "admin" ? "on" : ""}">${t("nav_admin")}</a>` : ""}` : "";
+    <a href="#/" class="${active === "home" ? "on" : ""}"><span class="nk">漢字</span>${t("nav_kanji")}</a>
+    <a href="#/vocab" class="${active === "vocab" ? "on" : ""}"><span class="nk">語彙</span>${t("nav_vocab")}</a>
+    <a href="#/sent" class="${active === "sent" ? "on" : ""}"><span class="nk">文</span>${t("nav_sent")}</a>
+    <a href="#/read" class="${active === "read" ? "on" : ""}"><span class="nk">読解</span>${t("nav_read")}</a>
+    <a href="#/study" class="${active === "study" ? "on" : ""}"><span class="nk">暗記</span>${t("nav_study")}</a>
+    <a href="#/history" class="${active === "history" ? "on" : ""}"><span class="nk">成績</span>${t("nav_history")}</a>
+    ${me.isAdmin ? `<a href="#/admin" class="${active === "admin" ? "on" : ""}"><span class="nk">管理</span>${t("nav_admin")}</a>` : ""}` : "";
   $("#usermenu").hidden = !me;
   if (me) $("#um-name").textContent = me.username;
   $("#um-pw").textContent = t("change_pw");
@@ -173,8 +173,8 @@ function viewAuth(mode) {
       <div class="ah-tag"><span class="ah-pill">🌸 Learn Japanese. Build Your Mirai.</span></div>
     </div>
     <form class="card auth-card" id="authf">
+      <div class="kicker jp">${reg ? "はじめまして" : "ようこそ"}</div>
       <h1>${reg ? t("register") : t("login")}</h1>
-      <p class="muted">${reg ? t("register_sub") : t("login_sub")}</p>
       <div id="autherr"></div>
       <label>${t("username")}<input name="username" autocomplete="username" required autofocus></label>
       <label>${t("password")}${reg ? ` <small>${t("min6")}</small>` : ""}<input type="password" name="password" autocomplete="${reg ? "new-password" : "current-password"}" required></label>
@@ -852,6 +852,18 @@ $("#themesw").addEventListener("click", () => {
   renderHeader(curActive);
 });
 document.title = SITE_NAME;
+// Sakura gulbarglari (harakatni kamaytirish yoqilgan bo'lsa — yo'q)
+(function sakura() {
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  const box = document.createElement("div"); box.className = "sakura"; box.setAttribute("aria-hidden", "true");
+  const n = innerWidth < 640 ? 8 : 14;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("i"), d = 11 + Math.random() * 10;
+    p.style.cssText = `left:${Math.random() * 100}%;--s:${8 + Math.random() * 7}px;--d:${d}s;--dl:${-Math.random() * d}s;--x:${-60 + Math.random() * 160}px;--r:${Math.random() > .5 ? 1 : -1}`;
+    box.append(p);
+  }
+  document.body.prepend(box);
+})();
 renderHeader();
 
 async function onAuth(user) {
