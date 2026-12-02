@@ -592,3 +592,27 @@ main.wrap,.foot{position:relative;z-index:1}
 .auth-card h1{margin-bottom:14px}
 @media (max-width:640px){ .nav .nk{display:none} .nav a{padding:7px 10px} body::after{height:26vh} }
 @media (prefers-reduced-motion:reduce){ .sakura{display:none} }
+/* Telefonda lug'at / gaplar jadvali: so'z bir qatorda, ma'nosi tagida */
+@media (max-width:640px){
+  .vtable,.vtable tbody,.stable,.stable tbody,.rtbl,.rtbl tbody{display:block}
+  .vtable tr:first-child{display:none}
+  .vtable tr{display:grid;grid-template-columns:28px auto minmax(0,1fr) 40px;grid-template-areas:"p k j s" "p m m s";column-gap:10px;row-gap:3px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line2)}
+  .vtable tr:last-child{border-bottom:0}
+  .vtable td{padding:0;border:0}
+  .vtable td.vp{grid-area:p;width:auto;font-size:20px;text-align:center}
+  .vtable td.jk2{grid-area:k;white-space:nowrap;font-size:20px;line-height:1.3}
+  .vtable td.jk{grid-area:j;font-size:18px;line-height:1.3;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+  .vtable td:nth-child(4){grid-area:m;font-size:15px;line-height:1.35}
+  .vtable td.r{grid-area:s;justify-self:end}
+  .stable tr{display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"j s" "u s";row-gap:3px;column-gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line2)}
+  .stable td{padding:0;border:0}
+  .stable td.jp-s{grid-area:j;font-size:17px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .stable td:nth-child(2){grid-area:u;font-size:14.5px;color:var(--ink2);line-height:1.4}
+  .stable td.r{grid-area:s;justify-self:end}
+  .rtbl tr{display:grid;grid-template-columns:22px minmax(0,1fr) 40px;grid-template-areas:"n j s" "n t t";row-gap:2px;column-gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+  .rtbl td{padding:0;border:0}
+  .rtbl td:nth-child(1){grid-area:n;align-self:start;padding-top:6px}
+  .rtbl td:nth-child(2){grid-area:j}
+  .rtbl td:nth-child(3){grid-area:s;justify-self:end}
+  .rtbl td:nth-child(4){grid-area:t;font-size:14.5px;color:var(--ink2)}
+}
