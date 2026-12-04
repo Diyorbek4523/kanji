@@ -2,11 +2,11 @@
 import {
   doc, getDoc, collection, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { VOCAB, LESSONS } from "./vocab-data.js?v=15";
-import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=15";
-import { attachKana, normJP, toHira } from "./kana.js?v=15";
-import { t } from "./i18n.js?v=15";
-import { kindUpd, kindLocal } from "./stats.js?v=15";
+import { VOCAB, LESSONS } from "./vocab-data.js?v=16";
+import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=16";
+import { attachKana, normJP, toHira } from "./kana.js?v=16";
+import { t } from "./i18n.js?v=16";
+import { kindUpd, kindLocal } from "./stats.js?v=16";
 
 let C; // app.js dan beriladigan yordamchilar
 export function initPractice(ctx) { C = ctx; }
@@ -259,14 +259,15 @@ export async function viewVocabHome(params) {
   const savedL = saved.l || [String(LESSONS[0])];
   const tab = Math.max(1, Math.min(LESSONS[LESSONS.length - 1], parseInt(params.get("tab")) || 1));
   const demo = VDEMO();
+  const isList = params.get("v") === "list";
   C.page(`
   <section class="hero"><div><h1>${t("nav_vocab")} · 語彙</h1></div>
     <div class="kpis"><div class="kpi"><b>${sum.mastered}<small>/${VOCAB.length}</small></b><span>${t("mastered")}</span></div>
     <div class="kpi"><b>${sum.acc}<small>%</small></b><span>${t("accuracy")}</span></div></div></section>
-  ${sum.review.length ? `<a class="review-banner" href="#/vquiz?review=1&mode=mix&opts=8&n=100">
+  ${!isList && sum.review.length ? `<a class="review-banner" href="#/vquiz?review=1&mode=mix&opts=8&n=100">
     <div class="rb-kanji rb-words">${sum.review.slice(0, 8).map(v => `<span>${esc(v.kana)}</span>`).join("")}${sum.review.length > 8 ? `<em>+${sum.review.length - 8}</em>` : ""}</div>
     <div class="rb-text"><b>${t("work_mistakes")}</b><span>${t("words_mistakes_n", sum.review.length)}</span></div><span class="btn primary">${t("start")} →</span></a>` : ""}
-  <form class="card setup" id="vsetup">
+  ${isList ? "" : `<form class="card setup" id="vsetup">
     ${lessonPicker(LESSONS, savedL)}
     <h2>2. ${t("q_type")}</h2>
     <div class="modes">${VMODE_KEYS.map(k => `<label class="mode"><input type="radio" name="mode" value="${k}" ${k === (saved.mode || "mix") ? "checked" : ""}>
@@ -276,17 +277,18 @@ export async function viewVocabHome(params) {
       <div><h2>4. ${t("n_questions")}</h2>${seg("n", [[10, 10], [20, 20], [30, 30], [50, 50], [300, t("all")]], saved.n || 20)}</div>
     </div>
     <div class="setup-go"><span id="sel-info" class="muted"></span><button class="btn primary big" id="go">${t("start_test")} →</button></div>
-  </form>
-  <section class="card">
+  </form>`}
+  ${!isList ? "" : `<section class="card">
     <div class="sec-head"><h2>${t("word_list")}</h2></div>
-    <div class="unit-tabs">${LESSONS.map(l => `<a class="${l === tab ? "on" : ""}" href="#/vocab?tab=${l}">${t("lesson_n", l)}</a>`).join("")}</div>
+    <div class="unit-tabs">${LESSONS.map(l => `<a class="${l === tab ? "on" : ""}" href="#/vocab?v=list&tab=${l}">${t("lesson_n", l)}</a>`).join("")}</div>
     <div class="tbl-wrap"><table class="tbl vtable"><tr><th></th><th>${t("word")}</th><th>Kanji</th><th>${t("meaning")}</th><th></th></tr>
       ${VOCAB.filter(v => v.l === tab).map(v => { const s = stats[v.id];
         return `<tr><td class="vp">${v.p || ""}</td><td class="jk2">${esc(v.kana)}${v.na ? "<small>[な]</small>" : ""}${altShown(v).length ? ` <small class="muted">(${altShown(v).map(esc).join(", ")})</small>` : ""}</td><td class="jk">${esc(v.kanji)}</td>
           <td>${esc(v.uz)} ${s ? (s.rv ? `<span class="tag bad">${t("mistake_tag")}</span>` : s.s >= MASTER ? `<span class="tag ok">✓</span>` : "") : ""}</td><td class="r">${sayBtn(v.kana)}</td></tr>`; }).join("")}
     </table></div>
-  </section>`, "vocab");
+  </section>`}`, isList ? "vocab-list" : "vocab");
   const form = $("#vsetup");
+  if (!form) return;
   wirePicker(form);
   const upd = () => {
     const ls = [...form.querySelectorAll("input[name=l]:checked")].map(x => +x.value);
@@ -372,13 +374,14 @@ export async function viewSentHome(params) {
   const savedL = saved.l || [String(SENT_LESSONS[0])];
   const savedT = saved.t || ["u2j", "j2u", "order", "fill"];
   const tab = Math.max(1, Math.min(SENT_LESSONS[SENT_LESSONS.length - 1], parseInt(params.get("tab")) || 1));
+  const isList = params.get("v") === "list";
   C.page(`
   <section class="hero"><div><h1>${t("nav_sent")} · 文</h1></div>
     <div class="kpis"><div class="kpi"><b>${sum.mastered}<small>/${SENTENCES.length}</small></b><span>${t("mastered")}</span></div>
     <div class="kpi"><b>${sum.acc}<small>%</small></b><span>${t("accuracy")}</span></div></div></section>
-  ${sum.review.length ? `<a class="review-banner" href="#/squiz?review=1&t=u2j,j2u,order,fill&opts=6&n=100">
+  ${!isList && sum.review.length ? `<a class="review-banner" href="#/squiz?review=1&t=u2j,j2u,order,fill&opts=6&n=100">
     <div class="rb-text"><b>${t("work_mistakes")}</b><span>${t("sent_mistakes_n", sum.review.length)}</span></div><span class="btn primary">${t("start")} →</span></a>` : ""}
-  <form class="card setup" id="ssetup">
+  ${isList ? "" : `<form class="card setup" id="ssetup">
     ${lessonPicker(SENT_LESSONS, savedL)}
     <h2>2. ${t("task_types")} <small class="muted">${t("multi_ok")}</small></h2>
     <div class="modes">${STYPE_KEYS.map(k => `<label class="mode"><input type="checkbox" name="t" value="${k}" ${savedT.includes(k) ? "checked" : ""}>
@@ -388,17 +391,18 @@ export async function viewSentHome(params) {
       <div><h2>4. ${t("n_questions")}</h2>${seg("n", [[10, 10], [20, 20], [30, 30], [200, t("all")]], saved.n || 20)}</div>
     </div>
     <div class="setup-go"><span id="sel-info" class="muted"></span><button class="btn primary big" id="go">${t("start")} →</button></div>
-  </form>
-  <section class="card">
+  </form>`}
+  ${!isList ? "" : `<section class="card">
     <div class="sec-head"><h2>${t("grammar_and_sent")}</h2></div>
-    <div class="unit-tabs">${SENT_LESSONS.map(l => `<a class="${l === tab ? "on" : ""}" href="#/sent?tab=${l}">${t("lesson_n", l)}</a>`).join("")}</div>
+    <div class="unit-tabs">${SENT_LESSONS.map(l => `<a class="${l === tab ? "on" : ""}" href="#/sent?v=list&tab=${l}">${t("lesson_n", l)}</a>`).join("")}</div>
     <div class="gr-list">${(GRAMMAR[tab] || []).map(g => `<div class="gr-card"><div class="gr-p">${esc(g.p)}</div><p>${esc(g.uz)}</p>
       ${g.ex.map(x => `<div class="gr-ex">${esc(x)} ${sayBtn(x)}</div>`).join("")}</div>`).join("")}</div>
     <h3 class="sec">${t("sentences")}</h3>
     <div class="tbl-wrap"><table class="tbl stable">${SENTENCES.filter(s => s.l === tab).map(s => `<tr>
       <td class="jp-s">${esc(jpText(s.chunks))}</td><td>${esc(s.uz)} ${s.id.startsWith("w") ? `<span class="tag">${t("textbook")}</span>` : ""}</td><td class="r">${sayBtn(jpText(s.chunks))}</td></tr>`).join("")}</table></div>
-  </section>`, "sent");
+  </section>`}`, isList ? "sent-list" : "sent");
   const form = $("#ssetup");
+  if (!form) return;
   wirePicker(form);
   const upd = () => {
     const ls = [...form.querySelectorAll("input[name=l]:checked")].map(x => +x.value);

@@ -21,6 +21,14 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // 1-o'rin egasi va qachondan beri (oltin nom uchun 1 hafta hisoblanadi)
+    match /board/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'since', 'name'])
+        && request.resource.data.uid is string && request.resource.data.since is number;
+    }
+
     match /users/{uid} {
       allow read: if signedIn();
       // "kenjayev" login bilan ro'yxatdan o'tgan odam avtomatik admin bo'ladi
@@ -33,7 +41,12 @@ service cloud.firestore {
         && resource.data.disabled == false
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['attempts', 'total', 'correct', 'mastered', 'review', 'lastSeen',
-                       'kinds', 'time', 'days', 'lastDay', 'statsV', 'fbDone']));
+                       'kinds', 'time', 'days', 'lastDay', 'statsV', 'fbDone',
+                       'top3', 'gold', 'goldOn', 'goldAsked', 'prefix', 'pfxColor', 'pfxAsked'])
+        // prefiks: faqat top 3 ga kirganlar, 14 belgigacha
+        && (request.resource.data.get('prefix', '') == ''
+            || (request.resource.data.prefix is string && request.resource.data.prefix.size() <= 14
+                && request.resource.data.get('top3', false) == true)));
       allow delete: if isAdmin();
 
       match /attempts/{aid} {

@@ -1,9 +1,9 @@
 // Tarjimalar: o'zbek (uz), ingliz (en), rus (ru). Til tanlovi brauzerda saqlanadi.
-import { KANJI } from "./kanji-data.js?v=15";
-import { VOCAB } from "./vocab-data.js?v=15";
-import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=15";
-import { CONTENT_EN } from "./content-en.js?v=15";
-import { CONTENT_RU } from "./content-ru.js?v=15";
+import { KANJI } from "./kanji-data.js?v=16";
+import { VOCAB } from "./vocab-data.js?v=16";
+import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=16";
+import { CONTENT_EN } from "./content-en.js?v=16";
+import { CONTENT_RU } from "./content-ru.js?v=16";
 
 export const LANGS = ["uz", "en", "ru"];
 let lang = (() => {
@@ -77,13 +77,20 @@ const D = {
     study_sub: "Kanjini bosing — rasm, o'qilishi, misol va eslab qolish usuli chiqadi. Ko'rinishlarni yashirib, o'zingizni tekshiring.",
     picture: "Rasm", in_mistake_list: "xatolar ro'yxatida", you_stats: "Sizda",
     page_not_found: "Sahifa topilmadi.", error_happened: "Xatolik yuz berdi",
+    sub_test: "Test", sub_words: "So'zlar", sub_grammar: "Grammatika va gaplar", hub_rank: "reytingdagi o'rin",
+    pfx_menu: "Prefiksni o'zgartirish", pfx_set: "Prefiks qo'yish", pfx_edit_t: "Prefiks (laqab)", pfx_text: "Prefiks matni (14 belgigacha)", pfx_ph: "masalan: 先輩, Sensei, Ninja",
+    pfx_color: "Rangi", pfx_preview: "Ko'rinishi", pfx_remove: "Prefiksni olib tashlash", pfx_saved: "Prefiks saqlandi ✓",
+    pfx_congrats_t: "Tabriklaymiz, {0}!", pfx_congrats: "Siz faollik reytingida TOP 3 ga kirdingiz! 🏆 Mukofot sifatida ismingiz oldidan o'zingiz xohlagan prefiks (laqab) qo'yishingiz mumkin. U liderlar jadvalida hammaga ko'rinadi. Matnini yozing va rangini tanlang:",
+    pfx_gold_on: "Ismimni oltin rangda yozish", pfx_gold_hint: "Reytingda 1 hafta 1-o'rinda tursangiz, ismingiz oltin rangda yozilishi ochiladi.",
+    pfx_clear: "Prefiksni o'chirish", pfx_cleared: "{0} ning prefiksi o'chirildi",
+    gold_t: "Siz chempionsiz!", gold_text: "Bir hafta davomida faollik reytingida 1-o'rinda turdingiz! Endi ismingiz oltin rangda yozilishi mumkin.", gold_on: "Oltin nomni yoqish", gold_off: "Hozircha kerak emas",
     nav_home: "Asosiy", close: "Yopish", hub_sub: "Bugun nimani o'rganamiz? Kerakli bo'limni tanlang.", hub_time: "saytda", hub_days: "faol kun",
-    hub_kanji_d: "112 ta kanji · Unit 1–10", hub_vocab_d: "{0} ta so'z · 1–10 mavzu", hub_sent_d: "{0} ta gap va grammatika", hub_read_d: "{0} ta matn · vaqtli test",
+    hub_kanji_d: "112 ta kanji · test va kartochkalar", hub_vocab_d: "{0} ta so'z · 1–10 mavzu", hub_sent_d: "{0} ta gap va grammatika", hub_read_d: "{0} ta matn · vaqtli test",
     hub_study_d: "Kanji kartochkalarini ko'rib yodlash", hub_hist_d: "Barcha testlaringiz va xatolaringiz", hub_tests_n: "{0} ta test", hub_admin_d: "{0} ta foydalanuvchi",
     t_hm: "{0} s {1} daq", t_m: "{0} daq",
     lb_title: "Liderlar", lb_overall: "Umumiy", lb_tests: " test", lb_q: " savol", lb_days: " kun", lb_points: " ball",
     lb_h_tests: "Testlar", lb_h_q: "Savollar", lb_h_time: "Saytda", lb_h_days: "Faol kun", lb_h_points: "Ball",
-    lb_d_overall: "Eng faol 10 kishi — ishlagan testlar soni va saytda o'tkazgan vaqti bo'yicha.",
+    lb_d_overall: "Eng faol 10 kishi — ishlagan testlar soni bo'yicha. Top 3 ga kirganlar prefiks oladi, 1 hafta 1-o'rinda turgan — oltin nom!",
     lb_d_kanji: "Kanji bo'yicha top 5 — o'zlashtirilgan kanjilar soni bo'yicha.",
     lb_d_vocab: "Lug'at bo'yicha top 5 — to'g'ri javoblar (ball) bo'yicha.", lb_d_sent: "Gaplar bo'yicha top 5 — to'g'ri javoblar (ball) bo'yicha.",
     lb_d_read: "O'qish bo'yicha top 5 — to'g'ri javoblar (ball) bo'yicha.", lb_empty: "Bu yerda hali hech kim yo'q — birinchi bo'ling!",
@@ -200,13 +207,20 @@ const D = {
     study_sub: "Tap a kanji to see its picture, readings, an example and a memory tip. Hide parts to test yourself.",
     picture: "Picture", in_mistake_list: "in mistake list", you_stats: "Your stats",
     page_not_found: "Page not found.", error_happened: "An error occurred",
+    sub_test: "Test", sub_words: "Words", sub_grammar: "Grammar & sentences", hub_rank: "your rank",
+    pfx_menu: "Change prefix", pfx_set: "Set your prefix", pfx_edit_t: "Prefix (title)", pfx_text: "Prefix text (up to 14 characters)", pfx_ph: "e.g. 先輩, Sensei, Ninja",
+    pfx_color: "Colour", pfx_preview: "Preview", pfx_remove: "Remove prefix", pfx_saved: "Prefix saved ✓",
+    pfx_congrats_t: "Congratulations, {0}!", pfx_congrats: "You made it into the TOP 3 of the activity leaderboard! 🏆 As a reward you can put a prefix (title) of your choice before your name. Everyone will see it on the leaderboard. Type it and pick a colour:",
+    pfx_gold_on: "Write my name in gold", pfx_gold_hint: "Stay #1 on the leaderboard for a week to unlock a golden name.",
+    pfx_clear: "Remove prefix", pfx_cleared: "{0}'s prefix removed",
+    gold_t: "You're the champion!", gold_text: "You stayed #1 on the activity leaderboard for a whole week! Your name can now be written in gold.", gold_on: "Turn on golden name", gold_off: "Not now",
     nav_home: "Home", close: "Close", hub_sub: "What shall we learn today? Pick a section.", hub_time: "on the site", hub_days: "active days",
-    hub_kanji_d: "112 kanji · Units 1–10", hub_vocab_d: "{0} words · lessons 1–10", hub_sent_d: "{0} sentences and grammar", hub_read_d: "{0} texts · timed tests",
+    hub_kanji_d: "112 kanji · tests and flashcards", hub_vocab_d: "{0} words · lessons 1–10", hub_sent_d: "{0} sentences and grammar", hub_read_d: "{0} texts · timed tests",
     hub_study_d: "Learn with kanji flashcards", hub_hist_d: "All your tests and mistakes", hub_tests_n: "{0} tests", hub_admin_d: "{0} users",
     t_hm: "{0}h {1}m", t_m: "{0}m",
     lb_title: "Leaderboard", lb_overall: "Overall", lb_tests: " tests", lb_q: " q", lb_days: " d", lb_points: " pts",
     lb_h_tests: "Tests", lb_h_q: "Questions", lb_h_time: "Time", lb_h_days: "Active days", lb_h_points: "Points",
-    lb_d_overall: "The 10 most active learners — by tests taken and time spent on the site.",
+    lb_d_overall: "The 10 most active learners — by tests taken. The top 3 earn a prefix; a week at #1 earns a golden name!",
     lb_d_kanji: "Kanji top 5 — by number of kanji mastered.",
     lb_d_vocab: "Vocabulary top 5 — by correct answers (points).", lb_d_sent: "Sentences top 5 — by correct answers (points).",
     lb_d_read: "Reading top 5 — by correct answers (points).", lb_empty: "Nobody here yet — be the first!",
@@ -322,13 +336,20 @@ const D = {
     study_sub: "Нажмите на кандзи — появятся картинка, чтения, пример и подсказка для запоминания. Скрывайте части, чтобы проверить себя.",
     picture: "Картинка", in_mistake_list: "в списке ошибок", you_stats: "Ваша статистика",
     page_not_found: "Страница не найдена.", error_happened: "Произошла ошибка",
+    sub_test: "Тест", sub_words: "Слова", sub_grammar: "Грамматика и предложения", hub_rank: "место в рейтинге",
+    pfx_menu: "Изменить префикс", pfx_set: "Установить префикс", pfx_edit_t: "Префикс (титул)", pfx_text: "Текст префикса (до 14 символов)", pfx_ph: "напр.: 先輩, Sensei, Ninja",
+    pfx_color: "Цвет", pfx_preview: "Как выглядит", pfx_remove: "Убрать префикс", pfx_saved: "Префикс сохранён ✓",
+    pfx_congrats_t: "Поздравляем, {0}!", pfx_congrats: "Вы попали в ТОП-3 рейтинга активности! 🏆 В награду можете поставить перед своим именем любой префикс (титул). Его увидят все в таблице лидеров. Напишите текст и выберите цвет:",
+    pfx_gold_on: "Писать моё имя золотом", pfx_gold_hint: "Продержитесь на 1-м месте неделю — откроется золотое имя.",
+    pfx_clear: "Удалить префикс", pfx_cleared: "Префикс {0} удалён",
+    gold_t: "Вы чемпион!", gold_text: "Целую неделю вы были на 1-м месте рейтинга активности! Теперь ваше имя может быть написано золотом.", gold_on: "Включить золотое имя", gold_off: "Пока не надо",
     nav_home: "Главная", close: "Закрыть", hub_sub: "Что будем учить сегодня? Выберите раздел.", hub_time: "на сайте", hub_days: "активных дней",
-    hub_kanji_d: "112 кандзи · юниты 1–10", hub_vocab_d: "{0} слов · уроки 1–10", hub_sent_d: "{0} предложений и грамматика", hub_read_d: "{0} текстов · тесты на время",
+    hub_kanji_d: "112 кандзи · тесты и карточки", hub_vocab_d: "{0} слов · уроки 1–10", hub_sent_d: "{0} предложений и грамматика", hub_read_d: "{0} текстов · тесты на время",
     hub_study_d: "Учить по карточкам кандзи", hub_hist_d: "Все ваши тесты и ошибки", hub_tests_n: "тестов: {0}", hub_admin_d: "пользователей: {0}",
     t_hm: "{0} ч {1} мин", t_m: "{0} мин",
     lb_title: "Лидеры", lb_overall: "Общий", lb_tests: " тест.", lb_q: " вопр.", lb_days: " дн.", lb_points: " балл.",
     lb_h_tests: "Тесты", lb_h_q: "Вопросы", lb_h_time: "На сайте", lb_h_days: "Акт. дни", lb_h_points: "Баллы",
-    lb_d_overall: "10 самых активных — по числу пройденных тестов и времени на сайте.",
+    lb_d_overall: "10 самых активных — по числу пройденных тестов. Топ-3 получают префикс, неделя на 1-м месте — золотое имя!",
     lb_d_kanji: "Топ-5 по кандзи — по числу освоенных кандзи.",
     lb_d_vocab: "Топ-5 по словарю — по правильным ответам (баллам).", lb_d_sent: "Топ-5 по предложениям — по правильным ответам (баллам).",
     lb_d_read: "Топ-5 по чтению — по правильным ответам (баллам).", lb_empty: "Здесь пока никого — будьте первым!",

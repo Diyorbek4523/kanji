@@ -6,17 +6,17 @@ import {
   setPersistence, browserLocalPersistence,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-  getFirestore, doc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, writeBatch,
+  getFirestore, doc, getDoc, getDocs, updateDoc, setDoc, collection, query, orderBy, limit, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=15";
-import { KANJI } from "./kanji-data.js?v=15";
-import { t, LANG, LANGS, setLang } from "./i18n.js?v=15";
-import { READINGS } from "./reading-data.js?v=15";
-import { VOCAB } from "./vocab-data.js?v=15";
-import { SENTENCES } from "./sentence-data.js?v=15";
-import { KINDS, kindUpd, kindLocal, syncStats, startTimeTracker } from "./stats.js?v=15";
-import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=15";
-import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=15";
+import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=16";
+import { KANJI } from "./kanji-data.js?v=16";
+import { t, LANG, LANGS, setLang } from "./i18n.js?v=16";
+import { READINGS } from "./reading-data.js?v=16";
+import { VOCAB } from "./vocab-data.js?v=16";
+import { SENTENCES } from "./sentence-data.js?v=16";
+import { KINDS, kindUpd, kindLocal, syncStats, startTimeTracker } from "./stats.js?v=16";
+import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=16";
+import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=16";
 
 // ---------------- Sozlamalar ----------------
 const VOCAB_N = VOCAB.length, SENT_N = SENTENCES.length;
@@ -89,17 +89,26 @@ function overview(ks) {
 // ---------------- Header ----------------
 function renderHeader(active) {
   const me = S.profile;
-  $("#nav").innerHTML = me ? `
-    <a href="#/" class="${active === "hub" ? "on" : ""}"><span class="nk">ホーム</span>${t("nav_home")}</a>
-    <a href="#/kanji" class="${active === "kanji" ? "on" : ""}"><span class="nk">漢字</span>${t("nav_kanji")}</a>
-    <a href="#/vocab" class="${active === "vocab" ? "on" : ""}"><span class="nk">語彙</span>${t("nav_vocab")}</a>
-    <a href="#/sent" class="${active === "sent" ? "on" : ""}"><span class="nk">文</span>${t("nav_sent")}</a>
-    <a href="#/read" class="${active === "read" ? "on" : ""}"><span class="nk">読解</span>${t("nav_read")}</a>
-    <a href="#/study" class="${active === "study" ? "on" : ""}"><span class="nk">暗記</span>${t("nav_study")}</a>
-    <a href="#/history" class="${active === "history" ? "on" : ""}"><span class="nk">成績</span>${t("nav_history")}</a>
-    ${me.isAdmin ? `<a href="#/admin" class="${active === "admin" ? "on" : ""}"><span class="nk">管理</span>${t("nav_admin")}</a>` : ""}` : "";
+  // Asosiy sahifada menyu yo'q; bo'lim ichida — "← Asosiy", bo'lim nomi va bo'lim ichki qismlari
+  const SEC = {
+    kanji: ["漢字", t("nav_kanji"), [["kanji", "#/kanji", "✍️ " + t("sub_test")], ["study", "#/study", "🗂 " + t("nav_study")]]],
+    vocab: ["語彙", t("nav_vocab"), [["vocab", "#/vocab", "✍️ " + t("sub_test")], ["vocab-list", "#/vocab?v=list", "📖 " + t("sub_words")]]],
+    sent: ["文", t("nav_sent"), [["sent", "#/sent", "✍️ " + t("sub_test")], ["sent-list", "#/sent?v=list", "📖 " + t("sub_grammar")]]],
+    read: ["読解", t("nav_read"), []],
+    history: ["成績", t("nav_history"), []],
+    admin: ["管理", t("nav_admin"), []],
+  };
+  const secOf = { kanji: "kanji", study: "kanji", vocab: "vocab", "vocab-list": "vocab", sent: "sent", "sent-list": "sent", read: "read", history: "history", admin: "admin" };
+  const sec = me && SEC[secOf[active]];
+  $("#nav").innerHTML = sec ? `
+    <a href="#/" class="nav-back">← ${t("nav_home")}</a>
+    <span class="nav-sec"><b>${sec[0]}</b>${esc(sec[1])}</span>
+    ${sec[2].map(([k, h, l]) => `<a href="${h}" class="nav-sub ${active === k ? "on" : ""}">${l}</a>`).join("")}` : "";
+  $("#nav").classList.toggle("empty", !sec);
   $("#usermenu").hidden = !me;
   $("#fb-link").hidden = !me; $("#fb-link").textContent = "💬 " + t("fb_link");
+  $("#um-hist").textContent = "成績 · " + t("nav_history");
+  $("#um-pfx").hidden = !(me && me.top3); $("#um-pfx").textContent = "🏷 " + t("pfx_menu");
   if (me) $("#um-name").textContent = me.username;
   $("#um-pw").textContent = t("change_pw");
   $("#logout").textContent = t("logout");
@@ -274,7 +283,7 @@ async function viewHome() {
   };
   page(`
   <section class="hero">
-    <div><h1>こんにちは, ${esc(me.username)}!</h1><p class="muted">${t("home_sub")}</p></div>
+    <div><h1>${t("nav_kanji")} · 漢字</h1><p class="muted">${t("home_sub")}</p></div>
     <div class="kpis">
       <div class="kpi"><b>${ov.mastered}<small>/112</small></b><span>${t("mastered")}</span></div>
       <div class="kpi"><b>${ov.acc}<small>%</small></b><span>${t("accuracy")}</span></div>
@@ -369,6 +378,15 @@ const kd = (u, k) => (u.kinds && u.kinds[k]) || { n: 0, q: 0, c: 0 };
 const countMastered = ks => Object.values(ks || {}).filter(s => s.s >= MASTER_STREAK && !s.rv).length;
 async function loadMeta(name) { try { const s = await getDoc(doc(db, "users", S.user.uid, "meta", name)); return s.exists() ? (s.data().k || {}) : {}; } catch (e) { return {}; } }
 
+// Prefiks (laqab) va oltin nom
+const PFX_COLORS = ["#D73A31", "#E0728A", "#E8833A", "#3F8A5F", "#2A8C8C", "#3B6FD8", "#7B52C9", "#5E5A54"];
+const pfxColor = c => PFX_COLORS.includes(c) ? c : PFX_COLORS[0];
+function nameHTML(u) {
+  const pf = u.prefix && u.top3 ? `<span class="pfx" style="--pc:${pfxColor(u.pfxColor)}">${esc(u.prefix)}</span>` : "";
+  const nm = u.gold && u.goldOn ? `<span class="gold-name">${esc(u.username)}</span>` : esc(u.username);
+  return pf + nm;
+}
+
 function boards(users) {
   const act = users.filter(u => !u.disabled && (u.attempts || 0) > 0);
   const overall = act.slice().sort((a, b) => (b.attempts || 0) - (a.attempts || 0) || (b.time || 0) - (a.time || 0) || (b.total || 0) - (a.total || 0));
@@ -384,22 +402,67 @@ function boardHTML(key, list) {
   const row = (u, i) => {
     const k = kd(u, key);
     const val = key === "overall"
-      ? `<td class="r"><b>${u.attempts || 0}</b><small>${t("lb_tests")}</small></td><td class="r hide-m">${u.total || 0}<small>${t("lb_q")}</small></td><td class="r">${u.time ? fmtTime(u.time) : "—"}</td><td class="r hide-m">${u.days ? `${u.days}<small>${t("lb_days")}</small>` : "—"}</td>`
+      ? `<td class="r"><b>${u.attempts || 0}</b><small>${t("lb_tests")}</small></td><td class="r hide-m">${u.total || 0}<small>${t("lb_q")}</small></td><td class="r">${u.time ? fmtTime(u.time) : "—"}</td>`
       : key === "kanji"
-        ? `<td class="r"><b>${u.mastered || 0}</b><small>/112</small></td><td class="r">${k.n || "—"}<small>${t("lb_tests")}</small></td><td class="r hide-m">${k.q ? pct(k.c, k.q) : pct(u.correct, u.total)}%</td>`
-        : `<td class="r"><b>${k.c}</b><small>${t("lb_points")}</small></td><td class="r">${k.n}<small>${t("lb_tests")}</small></td><td class="r hide-m">${pct(k.c, k.q)}%</td>`;
-    return `<tr class="${u.uid === S.user.uid ? "me" : ""}"><td class="rank">${MEDAL[i] || i + 1}</td><td class="lb-name">${esc(u.username)}</td>${val}</tr>`;
+        ? `<td class="r"><b>${u.mastered || 0}</b><small>/112</small></td><td class="r hide-m">${k.n || "—"}<small>${k.n ? t("lb_tests") : ""}</small></td><td class="r">${k.q ? pct(k.c, k.q) : pct(u.correct, u.total)}%</td>`
+        : `<td class="r"><b>${k.c}</b><small>${t("lb_points")}</small></td><td class="r hide-m">${k.n}<small>${t("lb_tests")}</small></td><td class="r">${pct(k.c, k.q)}%</td>`;
+    return `<tr class="${u.uid === S.user.uid ? "me" : ""}"><td class="rank">${MEDAL[i] || i + 1}</td><td class="lb-name">${nameHTML(u)}</td>${val}</tr>`;
   };
   const head = key === "overall"
-    ? `<tr><th></th><th></th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("lb_h_q")}</th><th class="r">${t("lb_h_time")}</th><th class="r hide-m">${t("lb_h_days")}</th></tr>`
+    ? `<tr><th></th><th></th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("lb_h_q")}</th><th class="r">${t("lb_h_time")}</th></tr>`
     : key === "kanji"
-      ? `<tr><th></th><th></th><th class="r">${t("mastered")}</th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("accuracy")}</th></tr>`
-      : `<tr><th></th><th></th><th class="r">${t("lb_h_points")}</th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("accuracy")}</th></tr>`;
+      ? `<tr><th></th><th></th><th class="r">${t("mastered")}</th><th class="r hide-m">${t("lb_h_tests")}</th><th class="r">${t("accuracy")}</th></tr>`
+      : `<tr><th></th><th></th><th class="r">${t("lb_h_points")}</th><th class="r hide-m">${t("lb_h_tests")}</th><th class="r">${t("accuracy")}</th></tr>`;
   if (!list.length) return `<p class="muted lb-empty">${t("lb_empty")}</p>`;
   return `<p class="muted lb-desc">${t("lb_d_" + key)}</p>
     <div class="tbl-wrap"><table class="tbl lb">${head}${list.slice(0, top).map(row).join("")}
-    ${meIdx >= top ? `<tr class="lb-gap"><td colspan="6">⋯</td></tr>${row(list[meIdx], meIdx)}` : ""}</table></div>
+    ${meIdx >= top ? `<tr class="lb-gap"><td colspan="5">⋯</td></tr>${row(list[meIdx], meIdx)}` : ""}</table></div>
     ${meIdx < 0 ? `<p class="muted small lb-you">${t("lb_not_yet")}</p>` : ""}`;
+}
+
+// Admin kirganda: hali yig'ilmagan foydalanuvchilar statistikasini (bo'limlar, vaqt) eski testlardan to'ldirish
+let backfillDone = false;
+async function adminBackfill(users, onDone) {
+  if (backfillDone || !S.profile.isAdmin) return;
+  backfillDone = true;
+  const todo = users.filter(u => !u.statsV && (u.attempts || 0) > 0 && u.uid !== S.user.uid);
+  let changed = 0;
+  for (const u of todo) {
+    try {
+      const snap = await getDocs(collection(db, "users", u.uid, "attempts"));
+      const kinds = {}; let time = 0, last = 0; const days = new Set();
+      snap.forEach(d => {
+        const a = d.data(), k = a.kind || "kanji";
+        const x = kinds[k] || (kinds[k] = { n: 0, q: 0, c: 0 });
+        x.n++; x.q += a.total || 0; x.c += a.correct || 0; time += a.duration || 0;
+        if (a.createdAt) { const dt = new Date(a.createdAt); days.add(dt.toDateString()); last = Math.max(last, a.createdAt); }
+      });
+      const ld = last ? new Date(last) : new Date();
+      const upd = { kinds, time: Math.max(time, u.time || 0), days: Math.max(days.size, 1), statsV: 1,
+        lastDay: `${ld.getFullYear()}-${String(ld.getMonth() + 1).padStart(2, "0")}-${String(ld.getDate()).padStart(2, "0")}` };
+      await updateDoc(doc(db, "users", u.uid), upd);
+      Object.assign(u, upd); changed++;
+    } catch (e) { console.warn("backfill", u.username, e); }
+  }
+  if (changed && onDone) onDone();
+}
+
+// Reyting kuzatuvi: top 3 ga kirish (prefiks huquqi) va 1-o'rinda 1 hafta turish (oltin nom)
+async function trackRanks(B) {
+  const me = S.profile, uref = doc(db, "users", S.user.uid);
+  const idx = B.overall.findIndex(u => u.uid === S.user.uid);
+  if (idx >= 0 && idx < 3 && !me.top3) { await updateDoc(uref, { top3: true }); me.top3 = true; renderHeader(curActive); }
+  const leader = B.overall[0]; if (!leader) return;
+  const ref = doc(db, "board", "top1");
+  const snap = await getDoc(ref); const d = snap.exists() ? snap.data() : null; const now = Date.now();
+  if (!d || d.uid !== leader.uid) await setDoc(ref, { uid: leader.uid, since: now, name: leader.username });
+  else if (leader.uid === S.user.uid && now - d.since >= 7 * 864e5 && !me.gold) { await updateDoc(uref, { gold: true }); me.gold = true; }
+}
+function pendingReward() {
+  const me = S.profile;
+  if (me.gold && !me.goldAsked) return showGold();
+  let later = false; try { later = !!sessionStorage.getItem("pfxLater"); } catch (e) {}
+  if (me.top3 && !me.prefix && !me.pfxAsked && !later) return showPrefix(true);
 }
 
 async function viewHub() {
@@ -407,29 +470,31 @@ async function viewHub() {
   const me = S.profile;
   const [usnap, ks, vs, ss, rs] = await Promise.all([getDocs(collection(db, "users")), loadKstats(), loadMeta("vstats"), loadMeta("sstats"), loadMeta("rstats")]);
   const users = usnap.docs.map(d => ({ uid: d.id, ...d.data() }));
-  const B = boards(users);
+  let B = boards(users);
+  const myRank = B.overall.findIndex(u => u.uid === S.user.uid) + 1;
   const read = Object.keys(rs).filter(id => READINGS.some(r => r.id === id)).length;
   const secs = [
     ["#/kanji", "漢字", t("nav_kanji"), t("hub_kanji_d"), `${countMastered(ks)}/112 ${t("mastered")}`, countMastered(ks) / 112],
     ["#/vocab", "語彙", t("nav_vocab"), t("hub_vocab_d", VOCAB_N), `${countMastered(vs)}/${VOCAB_N} ${t("mastered")}`, countMastered(vs) / VOCAB_N],
     ["#/sent", "文", t("nav_sent"), t("hub_sent_d", SENT_N), `${countMastered(ss)}/${SENT_N} ${t("mastered")}`, countMastered(ss) / SENT_N],
     ["#/read", "読解", t("nav_read"), t("hub_read_d", READINGS.length), `${read}/${READINGS.length} ${t("r_done")}`, read / READINGS.length],
-    ["#/study", "暗記", t("nav_study"), t("hub_study_d"), "", -1],
     ["#/history", "成績", t("nav_history"), t("hub_hist_d"), t("hub_tests_n", me.attempts || 0), -1],
   ];
   if (me.isAdmin) secs.push(["#/admin", "管理", t("nav_admin"), t("hub_admin_d", users.length), "", -1]);
-  const tabs = [["overall", t("lb_overall")], ["kanji", t("nav_kanji")], ["vocab", t("nav_vocab")], ["sent", t("nav_sent")], ["read", t("nav_read")]];
+  const tabs = [["overall", "総合", t("lb_overall")], ["kanji", "漢字", t("nav_kanji")], ["vocab", "語彙", t("nav_vocab")], ["sent", "文", t("nav_sent")], ["read", "読解", t("nav_read")]];
+  let curTab = "overall";
   page(`
   <section class="hero">
-    <div><h1>おかえり、${esc(me.username)}!</h1><p class="muted">${t("hub_sub")}</p></div>
+    <div><h1>おかえり、${nameHTML(me)}!</h1><p class="muted">${t("hub_sub")}</p>
+      ${me.top3 ? `<button type="button" class="link-btn" id="pfx-edit">🏷 ${me.prefix ? t("pfx_menu") : t("pfx_set")}</button>` : ""}</div>
     <div class="kpis">
       <div class="kpi"><b>${me.attempts || 0}</b><span>${t("tests_done")}</span></div>
       <div class="kpi"><b>${fmtTime(me.time)}</b><span>${t("hub_time")}</span></div>
-      <div class="kpi"><b>${me.days || 1}</b><span>${t("hub_days")}</span></div>
+      <div class="kpi"><b>${myRank ? `#${myRank}` : "—"}</b><span>${t("hub_rank")}</span></div>
     </div>
   </section>
   ${!me.fbDone ? `<button type="button" class="fb-strip" id="fb-strip"><span class="fb-ico">💬</span><span><b>${t("fb_strip_t")}</b><small>${t("fb_strip_d")}</small></span><span class="btn sm primary">${t("fb_open")} →</span></button>` : ""}
-  <div class="hub-grid ${secs.length > 6 ? "c4" : "c3"}">${secs.map(([h, k, title, d, prog, f]) => `
+  <div class="hub-grid c3">${secs.map(([h, k, title, d, prog, f]) => `
     <a class="card hub-card" href="${h}">
       <span class="hc-k">${k}</span>
       <span class="hc-t">${esc(title)}</span>
@@ -439,21 +504,79 @@ async function viewHub() {
     </a>`).join("")}</div>
   <section class="card lb-card">
     <div class="sec-head"><h2>🏆 ${t("lb_title")} <span class="jp-h">・ランキング</span></h2></div>
-    <div class="unit-tabs lb-tabs" id="lbtabs">${tabs.map(([k, l], i) => `<a href="#" data-k="${k}" class="${i ? "" : "on"}">${esc(l)}${i ? "" : " · Top 10"}</a>`).join("")}</div>
+    <div class="lb-tabs2" id="lbtabs">${tabs.map(([k, j, l], i) => `<button type="button" data-k="${k}" class="${i ? "" : "on"}"><b>${j}</b><span>${esc(l)}</span></button>`).join("")}</div>
     <div id="lb">${boardHTML("overall", B.overall)}</div>
   </section>`, "hub");
   $("#lbtabs").onclick = e => {
-    const a = e.target.closest("[data-k]"); if (!a) return; e.preventDefault();
-    $("#lbtabs").querySelectorAll("a").forEach(x => x.classList.toggle("on", x === a));
-    $("#lb").innerHTML = boardHTML(a.dataset.k, B[a.dataset.k]);
+    const a = e.target.closest("[data-k]"); if (!a) return;
+    curTab = a.dataset.k;
+    $("#lbtabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === a));
+    $("#lb").innerHTML = boardHTML(curTab, B[curTab]);
   };
   const st = $("#fb-strip"); if (st) st.onclick = () => showFeedback(true);
+  const pe = $("#pfx-edit"); if (pe) pe.onclick = () => showPrefix(false);
+  adminBackfill(users, () => { B = boards(users); const el = $("#lb"); if (el) el.innerHTML = boardHTML(curTab, B[curTab]); });
+  try { await trackRanks(B); pendingReward(); } catch (e) { console.warn("ranks", e); }
+}
+
+function showPrefix(congrats) {
+  const me = S.profile;
+  document.getElementById("pfxm")?.remove();
+  const cur = pfxColor(me.pfxColor);
+  const m = document.createElement("div");
+  m.className = "modal pfxm"; m.id = "pfxm";
+  m.innerHTML = `<div class="modal-bg" data-x></div>
+    <div class="modal-box fb-box pfx-box" role="dialog" aria-modal="true">
+      ${congrats ? `<div class="pfx-conf" aria-hidden="true">🎉</div><div class="kicker jp center">おめでとう</div><h2 class="center">${t("pfx_congrats_t", esc(me.username))}</h2><p class="center">${t("pfx_congrats")}</p>`
+        : `<div class="fb-top"><span class="fb-seal">称</span><div><div class="kicker jp">称号</div><h2>${t("pfx_edit_t")}</h2></div></div>`}
+      <label class="pfx-lab">${t("pfx_text")}<input id="pfx-in" maxlength="14" value="${esc(me.prefix || "")}" placeholder="${t("pfx_ph")}" autocomplete="off"></label>
+      <div class="pfx-lab">${t("pfx_color")}</div>
+      <div class="pfx-colors">${PFX_COLORS.map(c => `<label><input type="radio" name="pc" value="${c}" ${c === cur ? "checked" : ""}><span style="--pc:${c}"></span></label>`).join("")}</div>
+      ${me.gold ? `<label class="toggle pfx-goldt"><input type="checkbox" id="pfx-gold" ${me.goldOn ? "checked" : ""}> 👑 ${t("pfx_gold_on")}</label>` : `<p class="muted small">👑 ${t("pfx_gold_hint")}</p>`}
+      <div class="pfx-prev"><span class="muted small">${t("pfx_preview")}:</span> <span class="lb-name" id="pfx-prev"></span></div>
+      <div class="fb-actions">
+        <button type="button" class="btn primary" id="pfx-save">${t("save")}</button>
+        ${me.prefix ? `<button type="button" class="btn ghost" id="pfx-del">${t("pfx_remove")}</button>` : ""}
+        <button type="button" class="btn ghost" data-x>${congrats ? t("fb_later") : t("close")}</button>
+      </div>
+    </div>`;
+  document.body.append(m);
+  const inp = $("#pfx-in", m);
+  const val = () => ({ prefix: inp.value.trim().slice(0, 14), pfxColor: (m.querySelector("input[name=pc]:checked") || {}).value || PFX_COLORS[0], goldOn: me.gold ? !!($("#pfx-gold", m) || {}).checked : false });
+  const prev = () => { const v = val(); $("#pfx-prev", m).innerHTML = nameHTML({ ...me, ...v, prefix: v.prefix || "", top3: true }); };
+  m.addEventListener("input", prev); m.addEventListener("change", prev); prev();
+  m.querySelectorAll("[data-x]").forEach(x => x.onclick = () => { if (congrats) { try { sessionStorage.setItem("pfxLater", "1"); } catch (e) {} } m.remove(); });
+  const save = async v => {
+    try { await updateDoc(doc(db, "users", S.user.uid), { ...v, pfxAsked: true }); Object.assign(me, v, { pfxAsked: true }); m.remove(); flash(t("pfx_saved")); route(); }
+    catch (e) { alert(t("error") + ": " + e.message); }
+  };
+  $("#pfx-save", m).onclick = () => save(val());
+  const del = $("#pfx-del", m); if (del) del.onclick = () => save({ prefix: "", goldOn: val().goldOn });
+  setTimeout(() => inp.focus(), 50);
+}
+function showGold() {
+  const me = S.profile;
+  const m = document.createElement("div");
+  m.className = "modal pfxm"; m.id = "pfxm";
+  m.innerHTML = `<div class="modal-bg"></div>
+    <div class="modal-box fb-box pfx-box gold-box" role="dialog" aria-modal="true">
+      <div class="pfx-conf" aria-hidden="true">👑</div><div class="kicker jp center">チャンピオン</div>
+      <h2 class="center">${t("gold_t")}</h2><p class="center">${t("gold_text")}</p>
+      <div class="pfx-prev center"><span class="lb-name">${nameHTML({ ...me, goldOn: true })}</span></div>
+      <div class="fb-actions"><button type="button" class="btn primary" id="g-on">👑 ${t("gold_on")}</button><button type="button" class="btn ghost" id="g-off">${t("gold_off")}</button></div>
+    </div>`;
+  document.body.append(m);
+  const set = async on => {
+    try { await updateDoc(doc(db, "users", S.user.uid), { goldOn: on, goldAsked: true }); Object.assign(me, { goldOn: on, goldAsked: true }); } catch (e) { console.warn(e); }
+    m.remove(); route();
+  };
+  $("#g-on", m).onclick = () => set(true); $("#g-off", m).onclick = () => set(false);
 }
 
 // ---------------- Fikr bildirish (Google Forma) ----------------
 let fbShown = false;
 function maybeFeedback() {
-  if (fbShown || !S.profile || S.profile.fbDone) return;
+  if (fbShown || !S.profile || S.profile.fbDone || document.getElementById("pfxm")) return;
   if (/^#\/(quiz|vquiz|squiz|rquiz)/.test(location.hash)) return;
   try { if (sessionStorage.getItem("fbLater")) return; } catch (e) {}
   showFeedback(false);
@@ -558,7 +681,7 @@ async function viewQuiz(params) {
     </div>
     <p class="hint center">${t("kbd_hint")}</p>
   </div>
-  <div class="card narrow center" id="saving" hidden><div class="big-kanji spin">終</div><p>${t("saving")}</p></div>`, "home");
+  <div class="card narrow center" id="saving" hidden><div class="big-kanji spin">終</div><p>${t("saving")}</p></div>`, "kanji");
 
   const TYPES = ["k2h", "h2k", "p2k", "k2m"];
   const answerOf = (k, tp) => tp === "k2h" ? readings(k) : tp === "k2m" ? k.m : k.k;
@@ -776,6 +899,7 @@ async function viewHistory(uid) {
       <button class="btn sm ghost" data-act="toggle_admin">${who.isAdmin ? t("revoke_admin") : t("make_admin")}</button>
       <button class="btn sm ghost" data-act="toggle_block">${who.disabled ? t("unblock") : t("block")}</button>
       <button class="btn sm ghost" data-act="reset_stats">${t("reset_stats")}</button>
+      ${who.prefix ? `<button class="btn sm ghost" data-act="clear_prefix">🏷 ${t("pfx_clear")}</button>` : ""}
       <button class="btn sm danger" data-act="delete">${t("delete")}</button>
     </div>
   </section>` : `<h1>${t("nav_history")}</h1>`}
@@ -830,6 +954,9 @@ async function adminAction(uid, who, act) {
       if (self) return alert(t("err_self_block"));
       await updateDoc(doc(db, "users", uid), { disabled: !who.disabled });
       flash(who.disabled ? t("unblocked") : t("blocked_msg"));
+    } else if (act === "clear_prefix") {
+      await updateDoc(doc(db, "users", uid), { prefix: "", goldOn: false });
+      flash(t("pfx_cleared", who.username));
     } else if (act === "reset_stats" || act === "delete") {
       if (act === "delete" && self) return alert(t("err_self_delete"));
       if (!confirm(act === "delete" ? t("confirm_delete", who.username) : t("confirm_reset", who.username))) return;
@@ -845,7 +972,7 @@ async function adminAction(uid, who, act) {
         flash(t("deleted_msg", who.username));
         return go("#/admin");
       }
-      await updateDoc(doc(db, "users", uid), { attempts: 0, total: 0, correct: 0, mastered: 0, review: 0 });
+      await updateDoc(doc(db, "users", uid), { attempts: 0, total: 0, correct: 0, mastered: 0, review: 0, kinds: {}, statsV: 1 });
       flash(t("reset_msg", who.username));
     }
     route();
@@ -868,7 +995,7 @@ async function viewAdmin() {
   </div>
   <section class="card"><h2>${t("users")}</h2><div class="tbl-wrap"><table class="tbl">
     <tr><th>${t("username")}</th><th>${t("registered")}</th><th>${t("last_active")}</th><th class="r">${t("tests")}</th><th class="r">${t("accuracy")}</th><th class="r">${t("mastered_kanji")}</th><th class="r">${t("mistakes_h")}</th><th></th></tr>
-    ${users.map(u => `<tr><td><b>${esc(u.username)}</b> ${u.isAdmin ? `<span class="tag">admin</span>` : ""}${u.disabled ? ` <span class="tag bad">${t("blocked")}</span>` : ""}${u.fbDone ? ` <span class="tag ok" title="${t("fb_done")}">💬</span>` : ""}</td>
+    ${users.map(u => `<tr><td><b>${nameHTML(u)}</b> ${u.isAdmin ? `<span class="tag">admin</span>` : ""}${u.disabled ? ` <span class="tag bad">${t("blocked")}</span>` : ""}${u.fbDone ? ` <span class="tag ok" title="${t("fb_done")}">💬</span>` : ""}</td>
       <td class="muted">${fmtDt(u.createdAt)}</td><td>${fmtDt(u.lastSeen)}</td><td class="r">${u.attempts || 0}</td>
       <td class="r">${pct(u.correct, u.total)}%</td><td class="r">${u.mastered || 0}/112</td><td class="r">${u.review || 0}</td>
       <td class="r"><a class="btn sm" href="#/admin/user/${u.uid}">${t("details")}</a></td></tr>`).join("")}
@@ -1012,6 +1139,7 @@ document.title = SITE_NAME;
 renderHeader();
 startTimeTracker(db, () => (S.user && S.profile ? { uid: S.user.uid, p: S.profile } : null));
 $("#fb-link").onclick = e => { e.preventDefault(); if (S.profile) showFeedback(true); };
+$("#um-pfx").onclick = () => { $("#usermenu").open = false; if (S.profile && S.profile.top3) showPrefix(false); };
 
 async function onAuth(user) {
   S.user = user; S.profile = null; S.kstats = null;

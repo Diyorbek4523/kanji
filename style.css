@@ -670,3 +670,49 @@ main.wrap,.foot{position:relative;z-index:1}
   .fb-actions{flex-direction:column}
 }
 .lb-tabs a{white-space:nowrap}
+
+/* ===== Bo'lim ichidagi menyu (asosiy sahifada menyu yo'q) ===== */
+.nav.empty{display:none}
+.nav{align-items:center}
+.nav a.nav-back{flex-direction:row;padding:7px 12px;color:#d9d1c2;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:13px}
+.nav a.nav-back:hover{border-color:rgba(255,255,255,.35)}
+.nav-sec{display:flex;align-items:center;gap:7px;font:700 15px Sora,sans-serif;color:#fff;padding:0 10px 0 6px;margin-right:4px;border-right:1px solid rgba(255,255,255,.15)}
+.nav-sec b{font:700 17px var(--jp-serif);color:#ff8a80}
+.nav a.nav-sub{flex-direction:row;gap:6px;padding:7px 12px}
+@media (max-width:640px){
+  .nav{gap:6px;overflow-x:visible;flex-wrap:nowrap}
+  .nav a.nav-back{padding:5px 10px;font-size:12px}
+  .nav-sec{font-size:13px;padding:0 6px 0 2px} .nav-sec b{font-size:15px}
+  .nav a.nav-sub{padding:6px 9px;font-size:12.5px}
+}
+/* ===== Liderlar: ixcham kategoriya tugmalari ===== */
+.lb-tabs2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 4px}
+.lb-tabs2 button{display:flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--line);background:var(--field);border-radius:12px;padding:7px 2px;cursor:pointer;color:var(--ink);min-width:0}
+.lb-tabs2 button b{font:700 16px var(--jp-serif);color:var(--red);line-height:1.2}
+.lb-tabs2 button span{font:600 11.5px Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lb-tabs2 button:hover{border-color:var(--ink2)}
+.lb-tabs2 button.on{background:var(--solid);border-color:var(--solid);color:var(--onsolid)}
+.lb-tabs2 button.on b{color:#ff8a80}
+@media (max-width:640px){ .lb-tabs2{gap:4px} .lb-tabs2 button{padding:6px 1px;border-radius:10px} .lb-tabs2 button b{font-size:14px} .lb-tabs2 button span{font-size:10px} }
+/* ===== Prefiks va oltin nom ===== */
+.pfx{display:inline-block;background:var(--pc);color:#fff;font:700 10.5px Sora,var(--jp-sans),sans-serif;letter-spacing:.03em;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:2px;box-shadow:0 2px 6px -2px var(--pc);line-height:1.5;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h1 .pfx{font-size:13px;vertical-align:5px}
+.gold-name{background:linear-gradient(100deg,#9c6b00 0%,#e9b949 25%,#fff3b0 45%,#e2a92f 60%,#a87400 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;animation:goldsh 3.2s linear infinite;filter:drop-shadow(0 1px 0 rgba(120,80,0,.25))}
+.gold-name::after{content:" 👑";-webkit-text-fill-color:initial;color:initial;font-size:.85em}
+@keyframes goldsh{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.gold-name{animation:none}}
+.link-btn{border:0;background:none;color:var(--red);font:600 13px Sora,sans-serif;cursor:pointer;padding:4px 0}
+.link-btn:hover{text-decoration:underline}
+.pfx-box{max-width:440px}
+.pfx-conf{font-size:46px;text-align:center;line-height:1;margin-bottom:4px;animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.15)}100%{transform:none}}
+.center{text-align:center}
+.pfx-lab{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+.pfx-lab input{display:block;width:100%;margin-top:6px}
+.pfx-colors{display:flex;flex-wrap:wrap;gap:8px}
+.pfx-colors input{position:absolute;opacity:0;pointer-events:none}
+.pfx-colors span{display:block;width:32px;height:32px;border-radius:50%;background:var(--pc);cursor:pointer;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);transition:.12s}
+.pfx-colors input:checked+span{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.08)}
+.pfx-goldt{margin-top:12px}
+.pfx-prev{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:17px}
+.gold-box{border-top-color:#e2a92f}
