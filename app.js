@@ -8,13 +8,18 @@ import {
 import {
   getFirestore, doc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=14";
-import { KANJI } from "./kanji-data.js?v=14";
-import { t, LANG, LANGS, setLang } from "./i18n.js?v=14";
-import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=14";
-import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=14";
+import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=15";
+import { KANJI } from "./kanji-data.js?v=15";
+import { t, LANG, LANGS, setLang } from "./i18n.js?v=15";
+import { READINGS } from "./reading-data.js?v=15";
+import { VOCAB } from "./vocab-data.js?v=15";
+import { SENTENCES } from "./sentence-data.js?v=15";
+import { KINDS, kindUpd, kindLocal, syncStats, startTimeTracker } from "./stats.js?v=15";
+import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=15";
+import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=15";
 
 // ---------------- Sozlamalar ----------------
+const VOCAB_N = VOCAB.length, SENT_N = SENTENCES.length;
 const MASTER_STREAK = 3;   // ketma-ket 3 marta to'g'ri = o'zlashtirilgan
 const REVIEW_CLEAR = 2;    // xato kanji ketma-ket 2 marta to'g'ri topilsa ro'yxatdan chiqadi
 const EMAIL_DOMAIN = "kanjidojo.app";
@@ -85,7 +90,8 @@ function overview(ks) {
 function renderHeader(active) {
   const me = S.profile;
   $("#nav").innerHTML = me ? `
-    <a href="#/" class="${active === "home" ? "on" : ""}"><span class="nk">漢字</span>${t("nav_kanji")}</a>
+    <a href="#/" class="${active === "hub" ? "on" : ""}"><span class="nk">ホーム</span>${t("nav_home")}</a>
+    <a href="#/kanji" class="${active === "kanji" ? "on" : ""}"><span class="nk">漢字</span>${t("nav_kanji")}</a>
     <a href="#/vocab" class="${active === "vocab" ? "on" : ""}"><span class="nk">語彙</span>${t("nav_vocab")}</a>
     <a href="#/sent" class="${active === "sent" ? "on" : ""}"><span class="nk">文</span>${t("nav_sent")}</a>
     <a href="#/read" class="${active === "read" ? "on" : ""}"><span class="nk">読解</span>${t("nav_read")}</a>
@@ -93,6 +99,7 @@ function renderHeader(active) {
     <a href="#/history" class="${active === "history" ? "on" : ""}"><span class="nk">成績</span>${t("nav_history")}</a>
     ${me.isAdmin ? `<a href="#/admin" class="${active === "admin" ? "on" : ""}"><span class="nk">管理</span>${t("nav_admin")}</a>` : ""}` : "";
   $("#usermenu").hidden = !me;
+  $("#fb-link").hidden = !me; $("#fb-link").textContent = "💬 " + t("fb_link");
   if (me) $("#um-name").textContent = me.username;
   $("#um-pw").textContent = t("change_pw");
   $("#logout").textContent = t("logout");
@@ -323,7 +330,7 @@ async function viewHome() {
         <td class="r"><b>${x.mastered}</b> <small class="muted">kanji · ${pct(x.correct, x.total)}%</small></td></tr>`).join("")}</table>`
       : `<p class="muted">${t("rating_empty")}</p>`}
     </section>
-  </div>`, "home");
+  </div>`, "kanji");
 
   const form = $("#setup"), boxes = [...form.querySelectorAll("input[name=u]")];
   try {
@@ -352,6 +359,141 @@ async function viewHome() {
     go(`#/quiz?u=${u.join(",")}&mode=${fd.get("mode")}&opts=${fd.get("opts")}&n=${fd.get("n")}`);
   };
   upd();
+}
+
+
+// ---------------- Asosiy sahifa (hub): bo'limlar + liderlar ----------------
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRHQaIzMTQvO6BI21BFxOAA8Tra7fcvfBgtXlNr7_QSgtC5w/viewform?usp=publish-editor";
+const fmtTime = sec => { const m = Math.round((sec || 0) / 60); return m >= 60 ? t("t_hm", Math.floor(m / 60), m % 60) : t("t_m", m); };
+const kd = (u, k) => (u.kinds && u.kinds[k]) || { n: 0, q: 0, c: 0 };
+const countMastered = ks => Object.values(ks || {}).filter(s => s.s >= MASTER_STREAK && !s.rv).length;
+async function loadMeta(name) { try { const s = await getDoc(doc(db, "users", S.user.uid, "meta", name)); return s.exists() ? (s.data().k || {}) : {}; } catch (e) { return {}; } }
+
+function boards(users) {
+  const act = users.filter(u => !u.disabled && (u.attempts || 0) > 0);
+  const overall = act.slice().sort((a, b) => (b.attempts || 0) - (a.attempts || 0) || (b.time || 0) - (a.time || 0) || (b.total || 0) - (a.total || 0));
+  const kanji = act.filter(u => (u.mastered || 0) > 0 || kd(u, "kanji").c > 0)
+    .sort((a, b) => (b.mastered || 0) - (a.mastered || 0) || kd(b, "kanji").c - kd(a, "kanji").c);
+  const cat = k => act.filter(u => kd(u, k).c > 0).sort((a, b) => kd(b, k).c - kd(a, k).c || kd(b, k).n - kd(a, k).n);
+  return { overall, kanji, vocab: cat("vocab"), sent: cat("sent"), read: cat("read") };
+}
+const MEDAL = ["🥇", "🥈", "🥉"];
+function boardHTML(key, list) {
+  const top = key === "overall" ? 10 : 5;
+  const meIdx = list.findIndex(u => u.uid === S.user.uid);
+  const row = (u, i) => {
+    const k = kd(u, key);
+    const val = key === "overall"
+      ? `<td class="r"><b>${u.attempts || 0}</b><small>${t("lb_tests")}</small></td><td class="r hide-m">${u.total || 0}<small>${t("lb_q")}</small></td><td class="r">${u.time ? fmtTime(u.time) : "—"}</td><td class="r hide-m">${u.days ? `${u.days}<small>${t("lb_days")}</small>` : "—"}</td>`
+      : key === "kanji"
+        ? `<td class="r"><b>${u.mastered || 0}</b><small>/112</small></td><td class="r">${k.n || "—"}<small>${t("lb_tests")}</small></td><td class="r hide-m">${k.q ? pct(k.c, k.q) : pct(u.correct, u.total)}%</td>`
+        : `<td class="r"><b>${k.c}</b><small>${t("lb_points")}</small></td><td class="r">${k.n}<small>${t("lb_tests")}</small></td><td class="r hide-m">${pct(k.c, k.q)}%</td>`;
+    return `<tr class="${u.uid === S.user.uid ? "me" : ""}"><td class="rank">${MEDAL[i] || i + 1}</td><td class="lb-name">${esc(u.username)}</td>${val}</tr>`;
+  };
+  const head = key === "overall"
+    ? `<tr><th></th><th></th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("lb_h_q")}</th><th class="r">${t("lb_h_time")}</th><th class="r hide-m">${t("lb_h_days")}</th></tr>`
+    : key === "kanji"
+      ? `<tr><th></th><th></th><th class="r">${t("mastered")}</th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("accuracy")}</th></tr>`
+      : `<tr><th></th><th></th><th class="r">${t("lb_h_points")}</th><th class="r">${t("lb_h_tests")}</th><th class="r hide-m">${t("accuracy")}</th></tr>`;
+  if (!list.length) return `<p class="muted lb-empty">${t("lb_empty")}</p>`;
+  return `<p class="muted lb-desc">${t("lb_d_" + key)}</p>
+    <div class="tbl-wrap"><table class="tbl lb">${head}${list.slice(0, top).map(row).join("")}
+    ${meIdx >= top ? `<tr class="lb-gap"><td colspan="6">⋯</td></tr>${row(list[meIdx], meIdx)}` : ""}</table></div>
+    ${meIdx < 0 ? `<p class="muted small lb-you">${t("lb_not_yet")}</p>` : ""}`;
+}
+
+async function viewHub() {
+  loading();
+  const me = S.profile;
+  const [usnap, ks, vs, ss, rs] = await Promise.all([getDocs(collection(db, "users")), loadKstats(), loadMeta("vstats"), loadMeta("sstats"), loadMeta("rstats")]);
+  const users = usnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+  const B = boards(users);
+  const read = Object.keys(rs).filter(id => READINGS.some(r => r.id === id)).length;
+  const secs = [
+    ["#/kanji", "漢字", t("nav_kanji"), t("hub_kanji_d"), `${countMastered(ks)}/112 ${t("mastered")}`, countMastered(ks) / 112],
+    ["#/vocab", "語彙", t("nav_vocab"), t("hub_vocab_d", VOCAB_N), `${countMastered(vs)}/${VOCAB_N} ${t("mastered")}`, countMastered(vs) / VOCAB_N],
+    ["#/sent", "文", t("nav_sent"), t("hub_sent_d", SENT_N), `${countMastered(ss)}/${SENT_N} ${t("mastered")}`, countMastered(ss) / SENT_N],
+    ["#/read", "読解", t("nav_read"), t("hub_read_d", READINGS.length), `${read}/${READINGS.length} ${t("r_done")}`, read / READINGS.length],
+    ["#/study", "暗記", t("nav_study"), t("hub_study_d"), "", -1],
+    ["#/history", "成績", t("nav_history"), t("hub_hist_d"), t("hub_tests_n", me.attempts || 0), -1],
+  ];
+  if (me.isAdmin) secs.push(["#/admin", "管理", t("nav_admin"), t("hub_admin_d", users.length), "", -1]);
+  const tabs = [["overall", t("lb_overall")], ["kanji", t("nav_kanji")], ["vocab", t("nav_vocab")], ["sent", t("nav_sent")], ["read", t("nav_read")]];
+  page(`
+  <section class="hero">
+    <div><h1>おかえり、${esc(me.username)}!</h1><p class="muted">${t("hub_sub")}</p></div>
+    <div class="kpis">
+      <div class="kpi"><b>${me.attempts || 0}</b><span>${t("tests_done")}</span></div>
+      <div class="kpi"><b>${fmtTime(me.time)}</b><span>${t("hub_time")}</span></div>
+      <div class="kpi"><b>${me.days || 1}</b><span>${t("hub_days")}</span></div>
+    </div>
+  </section>
+  ${!me.fbDone ? `<button type="button" class="fb-strip" id="fb-strip"><span class="fb-ico">💬</span><span><b>${t("fb_strip_t")}</b><small>${t("fb_strip_d")}</small></span><span class="btn sm primary">${t("fb_open")} →</span></button>` : ""}
+  <div class="hub-grid ${secs.length > 6 ? "c4" : "c3"}">${secs.map(([h, k, title, d, prog, f]) => `
+    <a class="card hub-card" href="${h}">
+      <span class="hc-k">${k}</span>
+      <span class="hc-t">${esc(title)}</span>
+      <span class="hc-d muted">${esc(d)}</span>
+      ${f >= 0 ? `<span class="bar"><i style="width:${Math.round(f * 100)}%"></i></span><span class="hc-p muted">${esc(prog)}</span>` : prog ? `<span class="hc-p muted">${esc(prog)}</span>` : ""}
+      <span class="hc-go">→</span>
+    </a>`).join("")}</div>
+  <section class="card lb-card">
+    <div class="sec-head"><h2>🏆 ${t("lb_title")} <span class="jp-h">・ランキング</span></h2></div>
+    <div class="unit-tabs lb-tabs" id="lbtabs">${tabs.map(([k, l], i) => `<a href="#" data-k="${k}" class="${i ? "" : "on"}">${esc(l)}${i ? "" : " · Top 10"}</a>`).join("")}</div>
+    <div id="lb">${boardHTML("overall", B.overall)}</div>
+  </section>`, "hub");
+  $("#lbtabs").onclick = e => {
+    const a = e.target.closest("[data-k]"); if (!a) return; e.preventDefault();
+    $("#lbtabs").querySelectorAll("a").forEach(x => x.classList.toggle("on", x === a));
+    $("#lb").innerHTML = boardHTML(a.dataset.k, B[a.dataset.k]);
+  };
+  const st = $("#fb-strip"); if (st) st.onclick = () => showFeedback(true);
+}
+
+// ---------------- Fikr bildirish (Google Forma) ----------------
+let fbShown = false;
+function maybeFeedback() {
+  if (fbShown || !S.profile || S.profile.fbDone) return;
+  if (/^#\/(quiz|vquiz|squiz|rquiz)/.test(location.hash)) return;
+  try { if (sessionStorage.getItem("fbLater")) return; } catch (e) {}
+  showFeedback(false);
+}
+function showFeedback(manual) {
+  fbShown = true;
+  document.getElementById("fbm")?.remove();
+  const done = !!S.profile.fbDone;
+  const m = document.createElement("div");
+  m.className = "modal fbm"; m.id = "fbm";
+  m.innerHTML = `<div class="modal-bg" data-later></div>
+    <div class="modal-box fb-box" role="dialog" aria-modal="true" aria-labelledby="fb-h">
+      <div class="fb-top"><span class="fb-seal">声</span><div><div class="kicker jp">ご意見</div><h2 id="fb-h">${t("fb_title")}</h2></div></div>
+      <p>${t("fb_text")}</p>
+      <p class="muted small">${t("fb_optional")}</p>
+      <div class="fb-actions">
+        <a class="btn primary" id="fb-open" href="${FORM_URL}" target="_blank" rel="noopener">📝 ${t("fb_open")}</a>
+        <button type="button" class="btn ok" id="fb-done" ${done ? "" : "hidden"}>✓ ${t("fb_done_btn")}</button>
+        <button type="button" class="btn ghost" id="fb-later" data-later>${done || manual ? t("close") : t("fb_later")}</button>
+      </div>
+      <p class="muted small fb-after" id="fb-after" hidden>${t("fb_after")}</p>
+    </div>`;
+  document.body.append(m);
+  const close = () => { m.remove(); };
+  m.querySelectorAll("[data-later]").forEach(x => x.onclick = () => {
+    if (!S.profile.fbDone) { try { sessionStorage.setItem("fbLater", "1"); } catch (e) {} }
+    close();
+  });
+  $("#fb-open", m).onclick = () => {
+    $("#fb-done", m).hidden = false; $("#fb-after", m).hidden = S.profile.fbDone;
+    $("#fb-open", m).innerHTML = "📝 " + t("fb_reopen"); $("#fb-open", m).classList.remove("primary");
+    $("#fb-done", m).classList.add("primary");
+  };
+  $("#fb-done", m).onclick = async () => {
+    try { await updateDoc(doc(db, "users", S.user.uid), { fbDone: true }); S.profile.fbDone = true; } catch (e) { console.warn(e); }
+    m.querySelector(".fb-box").innerHTML = `<div class="fb-thanks"><div class="fb-seal big">謝</div><h2>${t("fb_thanks_t")}</h2><p class="muted">${t("fb_thanks")}</p><button type="button" class="btn primary" id="fb-ok">OK</button></div>`;
+    $("#fb-ok", m).onclick = () => { close(); if (!location.hash || location.hash === "#/") route(); };
+  };
+  const onKey = e => { if (e.key === "Escape" && document.getElementById("fbm")) { $("[data-later]", m).click(); removeEventListener("keydown", onKey); } };
+  addEventListener("keydown", onKey);
 }
 
 // ---------------- Kanji kartochkasi ----------------
@@ -392,7 +534,7 @@ async function viewQuiz(params) {
   if (review) {
     const ks = await loadKstats();
     pool = overview(ks).review;
-    if (!pool.length) { flash(t("no_mistakes_kanji")); return go("#/"); }
+    if (!pool.length) { flash(t("no_mistakes_kanji")); return go("#/kanji"); }
     units = [...new Set(pool.map(k => k.u))].sort((a, b) => a - b);
   } else pool = KANJI.filter(k => units.includes(k.u));
   const cfg = { mode, opts: nOpt, n: nQ, units, review };
@@ -488,7 +630,7 @@ async function viewQuiz(params) {
   }
   async function finish() {
     if (saving) return;
-    if (!results.length) return go("#/");
+    if (!results.length) return go("#/kanji");
     saving = true; clearInterval(timer);
     $("#quiz").hidden = true; $("#saving").hidden = false;
     try {
@@ -533,9 +675,9 @@ async function saveAttempt(cfg, results, duration) {
   b.set(doc(db, "users", uid, "meta", "kstats"), { k: ks });
   const upd = { attempts: (p.attempts || 0) + 1, total: (p.total || 0) + results.length, correct: (p.correct || 0) + correct,
     mastered: ov.mastered, review: ov.review.length, lastSeen: now };
-  b.update(doc(db, "users", uid), upd);
+  b.update(doc(db, "users", uid), { ...upd, ...kindUpd("kanji", results.length, correct) });
   await b.commit();
-  Object.assign(S.profile, upd);
+  Object.assign(S.profile, upd); kindLocal(S.profile, "kanji", results.length, correct);
   return aref.id;
 }
 
@@ -726,7 +868,7 @@ async function viewAdmin() {
   </div>
   <section class="card"><h2>${t("users")}</h2><div class="tbl-wrap"><table class="tbl">
     <tr><th>${t("username")}</th><th>${t("registered")}</th><th>${t("last_active")}</th><th class="r">${t("tests")}</th><th class="r">${t("accuracy")}</th><th class="r">${t("mastered_kanji")}</th><th class="r">${t("mistakes_h")}</th><th></th></tr>
-    ${users.map(u => `<tr><td><b>${esc(u.username)}</b> ${u.isAdmin ? `<span class="tag">admin</span>` : ""}${u.disabled ? ` <span class="tag bad">${t("blocked")}</span>` : ""}</td>
+    ${users.map(u => `<tr><td><b>${esc(u.username)}</b> ${u.isAdmin ? `<span class="tag">admin</span>` : ""}${u.disabled ? ` <span class="tag bad">${t("blocked")}</span>` : ""}${u.fbDone ? ` <span class="tag ok" title="${t("fb_done")}">💬</span>` : ""}</td>
       <td class="muted">${fmtDt(u.createdAt)}</td><td>${fmtDt(u.lastSeen)}</td><td class="r">${u.attempts || 0}</td>
       <td class="r">${pct(u.correct, u.total)}%</td><td class="r">${u.mastered || 0}/112</td><td class="r">${u.review || 0}</td>
       <td class="r"><a class="btn sm" href="#/admin/user/${u.uid}">${t("details")}</a></td></tr>`).join("")}
@@ -810,7 +952,8 @@ async function route() {
   }
   try {
     switch (parts[0]) {
-      case undefined: return await viewHome();
+      case undefined: return await viewHub();
+      case "kanji": return await viewHome();
       case "login": case "register": return go("#/");
       case "study": return await viewStudy(params);
       case "vocab": return await viewVocabHome(params);
@@ -831,6 +974,8 @@ async function route() {
   } catch (e) {
     console.error(e);
     errorPage(t("error_happened") + ": " + (e.message || e));
+  } finally {
+    setTimeout(maybeFeedback, 600);
   }
 }
 
@@ -865,6 +1010,8 @@ document.title = SITE_NAME;
   document.body.prepend(box);
 })();
 renderHeader();
+startTimeTracker(db, () => (S.user && S.profile ? { uid: S.user.uid, p: S.profile } : null));
+$("#fb-link").onclick = e => { e.preventDefault(); if (S.profile) showFeedback(true); };
 
 async function onAuth(user) {
   S.user = user; S.profile = null; S.kstats = null;
@@ -873,7 +1020,7 @@ async function onAuth(user) {
       await loadProfile();
       if (!S.profile) { flash(t("account_deleted"), "error"); await signOut(auth); return; }
       if (S.profile.disabled) { flash(t("account_blocked"), "error"); S.profile = null; await signOut(auth); return; }
-      updateDoc(doc(db, "users", user.uid), { lastSeen: Date.now() }).catch(() => {});
+      try { await syncStats(db, user.uid, S.profile); } catch (e) { console.warn("stats", e); }
     } catch (e) { console.error(e); flash(t("load_failed") + ": " + e.message, "error"); }
   }
   S.ready = true;

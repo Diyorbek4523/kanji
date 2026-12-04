@@ -1,5 +1,5 @@
 rules_version = '2';
-// Kanji Dojo — Firestore xavfsizlik qoidalari
+// MIRAI — Firestore xavfsizlik qoidalari
 // Firebase Console → Firestore Database → Rules ga shu matnni qo'yib, "Publish" bosing.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -32,7 +32,8 @@ service cloud.firestore {
       allow update: if isAdmin() || (signedIn() && me() == uid
         && resource.data.disabled == false
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['attempts', 'total', 'correct', 'mastered', 'review', 'lastSeen']));
+             .hasOnly(['attempts', 'total', 'correct', 'mastered', 'review', 'lastSeen',
+                       'kinds', 'time', 'days', 'lastDay', 'statsV', 'fbDone']));
       allow delete: if isAdmin();
 
       match /attempts/{aid} {

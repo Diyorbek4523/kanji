@@ -1,9 +1,9 @@
 // Tarjimalar: o'zbek (uz), ingliz (en), rus (ru). Til tanlovi brauzerda saqlanadi.
-import { KANJI } from "./kanji-data.js?v=14";
-import { VOCAB } from "./vocab-data.js?v=14";
-import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=14";
-import { CONTENT_EN } from "./content-en.js?v=14";
-import { CONTENT_RU } from "./content-ru.js?v=14";
+import { KANJI } from "./kanji-data.js?v=15";
+import { VOCAB } from "./vocab-data.js?v=15";
+import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=15";
+import { CONTENT_EN } from "./content-en.js?v=15";
+import { CONTENT_RU } from "./content-ru.js?v=15";
 
 export const LANGS = ["uz", "en", "ru"];
 let lang = (() => {
@@ -77,6 +77,22 @@ const D = {
     study_sub: "Kanjini bosing — rasm, o'qilishi, misol va eslab qolish usuli chiqadi. Ko'rinishlarni yashirib, o'zingizni tekshiring.",
     picture: "Rasm", in_mistake_list: "xatolar ro'yxatida", you_stats: "Sizda",
     page_not_found: "Sahifa topilmadi.", error_happened: "Xatolik yuz berdi",
+    nav_home: "Asosiy", close: "Yopish", hub_sub: "Bugun nimani o'rganamiz? Kerakli bo'limni tanlang.", hub_time: "saytda", hub_days: "faol kun",
+    hub_kanji_d: "112 ta kanji · Unit 1–10", hub_vocab_d: "{0} ta so'z · 1–10 mavzu", hub_sent_d: "{0} ta gap va grammatika", hub_read_d: "{0} ta matn · vaqtli test",
+    hub_study_d: "Kanji kartochkalarini ko'rib yodlash", hub_hist_d: "Barcha testlaringiz va xatolaringiz", hub_tests_n: "{0} ta test", hub_admin_d: "{0} ta foydalanuvchi",
+    t_hm: "{0} s {1} daq", t_m: "{0} daq",
+    lb_title: "Liderlar", lb_overall: "Umumiy", lb_tests: " test", lb_q: " savol", lb_days: " kun", lb_points: " ball",
+    lb_h_tests: "Testlar", lb_h_q: "Savollar", lb_h_time: "Saytda", lb_h_days: "Faol kun", lb_h_points: "Ball",
+    lb_d_overall: "Eng faol 10 kishi — ishlagan testlar soni va saytda o'tkazgan vaqti bo'yicha.",
+    lb_d_kanji: "Kanji bo'yicha top 5 — o'zlashtirilgan kanjilar soni bo'yicha.",
+    lb_d_vocab: "Lug'at bo'yicha top 5 — to'g'ri javoblar (ball) bo'yicha.", lb_d_sent: "Gaplar bo'yicha top 5 — to'g'ri javoblar (ball) bo'yicha.",
+    lb_d_read: "O'qish bo'yicha top 5 — to'g'ri javoblar (ball) bo'yicha.", lb_empty: "Bu yerda hali hech kim yo'q — birinchi bo'ling!",
+    lb_not_yet: "Siz bu ro'yxatda hali yo'qsiz — test ishlab, reytingga kiring!",
+    fb_title: "Fikringiz biz uchun muhim!", fb_text: "MIRAI yangilandi! Saytni yanada yaxshi qilish uchun qisqa so'rovnomani to'ldiring: nima yoqdi, nima noqulay, saytga yana nimalar qo'shish yoki o'zgartirish kerak — hammasini yozing.",
+    fb_optional: "Ixtiyoriy · 1–2 daqiqa. Har bir fikr sayt rivojiga yordam beradi.", fb_open: "Formani ochish", fb_reopen: "Formani qayta ochish",
+    fb_done_btn: "Formani to'ldirdim", fb_done: "Fikr bildirgan", fb_later: "Keyinroq", fb_after: "Formani yuborganingizdan keyin «Formani to'ldirdim» tugmasini bosing.",
+    fb_thanks_t: "Rahmat!", fb_thanks: "Fikringiz uchun katta rahmat — u MIRAI ni yaxshilashga yordam beradi 🌸", fb_link: "Fikr bildirish",
+    fb_strip_t: "Saytni yaxshilashga yordam bering", fb_strip_d: "Qisqa so'rovnoma: fikr va takliflaringizni yozing",
     nav_read: "O'qish", read_title: "O'qib tushunish", read_sub: "Imtihondagidek qisqa matnlar (1–9 mavzu): o'qing, topshiriqni bajaring, oxirida gapma-gap tarjima va javoblarni ko'ring.",
     r_done: "o'qilgan matn", r_avg: "o'rtacha natija", r_time_limit: "Vaqt chegarasi", r_min: "{0} daqiqa", r_min_short: "daq",
     r_furigana: "Furigana", fg_all: "Hammasi", fg_exam: "1–5 unitsiz", fg_none: "Yo'q",
@@ -184,6 +200,22 @@ const D = {
     study_sub: "Tap a kanji to see its picture, readings, an example and a memory tip. Hide parts to test yourself.",
     picture: "Picture", in_mistake_list: "in mistake list", you_stats: "Your stats",
     page_not_found: "Page not found.", error_happened: "An error occurred",
+    nav_home: "Home", close: "Close", hub_sub: "What shall we learn today? Pick a section.", hub_time: "on the site", hub_days: "active days",
+    hub_kanji_d: "112 kanji · Units 1–10", hub_vocab_d: "{0} words · lessons 1–10", hub_sent_d: "{0} sentences and grammar", hub_read_d: "{0} texts · timed tests",
+    hub_study_d: "Learn with kanji flashcards", hub_hist_d: "All your tests and mistakes", hub_tests_n: "{0} tests", hub_admin_d: "{0} users",
+    t_hm: "{0}h {1}m", t_m: "{0}m",
+    lb_title: "Leaderboard", lb_overall: "Overall", lb_tests: " tests", lb_q: " q", lb_days: " d", lb_points: " pts",
+    lb_h_tests: "Tests", lb_h_q: "Questions", lb_h_time: "Time", lb_h_days: "Active days", lb_h_points: "Points",
+    lb_d_overall: "The 10 most active learners — by tests taken and time spent on the site.",
+    lb_d_kanji: "Kanji top 5 — by number of kanji mastered.",
+    lb_d_vocab: "Vocabulary top 5 — by correct answers (points).", lb_d_sent: "Sentences top 5 — by correct answers (points).",
+    lb_d_read: "Reading top 5 — by correct answers (points).", lb_empty: "Nobody here yet — be the first!",
+    lb_not_yet: "You're not on this list yet — take a test to get ranked!",
+    fb_title: "We'd love your feedback!", fb_text: "MIRAI has been updated! Help us make it better with a short survey: what you like, what's inconvenient, what we should add or change — tell us everything.",
+    fb_optional: "Optional · 1–2 minutes. Every idea helps the site grow.", fb_open: "Open the form", fb_reopen: "Open the form again",
+    fb_done_btn: "I've filled in the form", fb_done: "Gave feedback", fb_later: "Later", fb_after: "After you submit the form, press «I've filled in the form».",
+    fb_thanks_t: "Thank you!", fb_thanks: "Thanks a lot for your feedback — it helps make MIRAI better 🌸", fb_link: "Give feedback",
+    fb_strip_t: "Help us improve the site", fb_strip_d: "Short survey: share your ideas and suggestions",
     nav_read: "Reading", read_title: "Reading comprehension", read_sub: "Short exam-style texts (lessons 1–9): read, do the tasks, then see a sentence-by-sentence translation and the answers.",
     r_done: "texts read", r_avg: "average score", r_time_limit: "Time limit", r_min: "{0} min", r_min_short: "min",
     r_furigana: "Furigana", fg_all: "All", fg_exam: "Except units 1–5", fg_none: "None",
@@ -290,6 +322,22 @@ const D = {
     study_sub: "Нажмите на кандзи — появятся картинка, чтения, пример и подсказка для запоминания. Скрывайте части, чтобы проверить себя.",
     picture: "Картинка", in_mistake_list: "в списке ошибок", you_stats: "Ваша статистика",
     page_not_found: "Страница не найдена.", error_happened: "Произошла ошибка",
+    nav_home: "Главная", close: "Закрыть", hub_sub: "Что будем учить сегодня? Выберите раздел.", hub_time: "на сайте", hub_days: "активных дней",
+    hub_kanji_d: "112 кандзи · юниты 1–10", hub_vocab_d: "{0} слов · уроки 1–10", hub_sent_d: "{0} предложений и грамматика", hub_read_d: "{0} текстов · тесты на время",
+    hub_study_d: "Учить по карточкам кандзи", hub_hist_d: "Все ваши тесты и ошибки", hub_tests_n: "тестов: {0}", hub_admin_d: "пользователей: {0}",
+    t_hm: "{0} ч {1} мин", t_m: "{0} мин",
+    lb_title: "Лидеры", lb_overall: "Общий", lb_tests: " тест.", lb_q: " вопр.", lb_days: " дн.", lb_points: " балл.",
+    lb_h_tests: "Тесты", lb_h_q: "Вопросы", lb_h_time: "На сайте", lb_h_days: "Акт. дни", lb_h_points: "Баллы",
+    lb_d_overall: "10 самых активных — по числу пройденных тестов и времени на сайте.",
+    lb_d_kanji: "Топ-5 по кандзи — по числу освоенных кандзи.",
+    lb_d_vocab: "Топ-5 по словарю — по правильным ответам (баллам).", lb_d_sent: "Топ-5 по предложениям — по правильным ответам (баллам).",
+    lb_d_read: "Топ-5 по чтению — по правильным ответам (баллам).", lb_empty: "Здесь пока никого — будьте первым!",
+    lb_not_yet: "Вас пока нет в этом списке — пройдите тест, чтобы попасть в рейтинг!",
+    fb_title: "Нам важно ваше мнение!", fb_text: "MIRAI обновился! Помогите сделать сайт лучше — заполните короткую анкету: что нравится, что неудобно, что стоит добавить или изменить.",
+    fb_optional: "Необязательно · 1–2 минуты. Каждая идея помогает сайту развиваться.", fb_open: "Открыть форму", fb_reopen: "Открыть форму снова",
+    fb_done_btn: "Я заполнил(а) форму", fb_done: "Оставил(а) отзыв", fb_later: "Позже", fb_after: "После отправки формы нажмите «Я заполнил(а) форму».",
+    fb_thanks_t: "Спасибо!", fb_thanks: "Большое спасибо за отзыв — он помогает сделать MIRAI лучше 🌸", fb_link: "Оставить отзыв",
+    fb_strip_t: "Помогите улучшить сайт", fb_strip_d: "Короткая анкета: поделитесь идеями и предложениями",
     nav_read: "Чтение", read_title: "Чтение и понимание", read_sub: "Короткие тексты как на экзамене (уроки 1–9): прочитайте, выполните задания и посмотрите перевод по предложениям и ответы.",
     r_done: "текстов прочитано", r_avg: "средний результат", r_time_limit: "Лимит времени", r_min: "{0} мин", r_min_short: "мин",
     r_furigana: "Фуригана", fg_all: "Везде", fg_exam: "Кроме юнитов 1–5", fg_none: "Нет",

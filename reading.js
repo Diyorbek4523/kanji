@@ -1,8 +1,9 @@
 // O'qib tushunish (読解) bo'limi: matnlar ro'yxati, vaqtli test, natija (gapma-gap tarjima bilan).
 import { doc, getDoc, collection, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { READINGS, RMAP, qCount } from "./reading-data.js?v=14";
-import { KANJI } from "./kanji-data.js?v=14";
-import { t, LANG } from "./i18n.js?v=14";
+import { READINGS, RMAP, qCount } from "./reading-data.js?v=15";
+import { KANJI } from "./kanji-data.js?v=15";
+import { t, LANG } from "./i18n.js?v=15";
+import { kindUpd, kindLocal } from "./stats.js?v=15";
 
 let C;
 export function initReading(ctx) { C = ctx; }
@@ -283,9 +284,9 @@ async function saveRead({ ids, tl, exam, timeout, duration, answers }) {
     total: answers.length, correct, duration, review: false, answers });
   b.set(doc(C.db, "users", uid, "meta", "rstats"), { k: rs });
   const upd = { attempts: (p.attempts || 0) + 1, total: (p.total || 0) + answers.length, correct: (p.correct || 0) + correct, lastSeen: now };
-  b.update(doc(C.db, "users", uid), upd);
+  b.update(doc(C.db, "users", uid), { ...upd, ...kindUpd("read", answers.length, correct) });
   await b.commit();
-  Object.assign(C.S.profile, upd);
+  Object.assign(C.S.profile, upd); kindLocal(C.S.profile, "read", answers.length, correct);
   return aref.id;
 }
 

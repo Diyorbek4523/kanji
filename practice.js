@@ -2,10 +2,11 @@
 import {
   doc, getDoc, collection, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { VOCAB, LESSONS } from "./vocab-data.js?v=14";
-import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=14";
-import { attachKana, normJP, toHira } from "./kana.js?v=14";
-import { t } from "./i18n.js?v=14";
+import { VOCAB, LESSONS } from "./vocab-data.js?v=15";
+import { SENTENCES, GRAMMAR, SENT_LESSONS } from "./sentence-data.js?v=15";
+import { attachKana, normJP, toHira } from "./kana.js?v=15";
+import { t } from "./i18n.js?v=15";
+import { kindUpd, kindLocal } from "./stats.js?v=15";
 
 let C; // app.js dan beriladigan yordamchilar
 export function initPractice(ctx) { C = ctx; }
@@ -92,9 +93,9 @@ async function saveAttempt(kind, cfg, results, duration) {
     duration, review: !!cfg.review, answers: results });
   b.set(doc(C.db, "users", uid, "meta", kind === "vocab" ? "vstats" : "sstats"), { k: stats });
   const upd = { attempts: (p.attempts || 0) + 1, total: (p.total || 0) + results.length, correct: (p.correct || 0) + correct, lastSeen: now };
-  b.update(doc(C.db, "users", uid), upd);
+  b.update(doc(C.db, "users", uid), { ...upd, ...kindUpd(kind, results.length, correct) });
   await b.commit();
-  Object.assign(C.S.profile, upd);
+  Object.assign(C.S.profile, upd); kindLocal(C.S.profile, kind, results.length, correct);
   return aref.id;
 }
 
