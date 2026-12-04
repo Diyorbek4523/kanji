@@ -1,9 +1,9 @@
 // Tarjimalar: o'zbek (uz), ingliz (en), rus (ru). Til tanlovi brauzerda saqlanadi.
-import { KANJI } from "./kanji-data.js?v=16";
-import { VOCAB } from "./vocab-data.js?v=16";
-import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=16";
-import { CONTENT_EN } from "./content-en.js?v=16";
-import { CONTENT_RU } from "./content-ru.js?v=16";
+import { KANJI } from "./kanji-data.js?v=17";
+import { VOCAB } from "./vocab-data.js?v=17";
+import { SENTENCES, GRAMMAR } from "./sentence-data.js?v=17";
+import { CONTENT_EN } from "./content-en.js?v=17";
+import { CONTENT_RU } from "./content-ru.js?v=17";
 
 export const LANGS = ["uz", "en", "ru"];
 let lang = (() => {
@@ -77,7 +77,7 @@ const D = {
     study_sub: "Kanjini bosing — rasm, o'qilishi, misol va eslab qolish usuli chiqadi. Ko'rinishlarni yashirib, o'zingizni tekshiring.",
     picture: "Rasm", in_mistake_list: "xatolar ro'yxatida", you_stats: "Sizda",
     page_not_found: "Sahifa topilmadi.", error_happened: "Xatolik yuz berdi",
-    sub_test: "Test", sub_words: "So'zlar", sub_grammar: "Grammatika va gaplar", hub_rank: "reytingdagi o'rin",
+    sub_test: "Test", sub_words: "So'zlar", sub_grammar: "Grammatika", hub_rank: "reytingdagi o'rin",
     pfx_menu: "Prefiksni o'zgartirish", pfx_set: "Prefiks qo'yish", pfx_edit_t: "Prefiks (laqab)", pfx_text: "Prefiks matni (14 belgigacha)", pfx_ph: "masalan: 先輩, Sensei, Ninja",
     pfx_color: "Rangi", pfx_preview: "Ko'rinishi", pfx_remove: "Prefiksni olib tashlash", pfx_saved: "Prefiks saqlandi ✓",
     pfx_congrats_t: "Tabriklaymiz, {0}!", pfx_congrats: "Siz faollik reytingida TOP 3 ga kirdingiz! 🏆 Mukofot sifatida ismingiz oldidan o'zingiz xohlagan prefiks (laqab) qo'yishingiz mumkin. U liderlar jadvalida hammaga ko'rinadi. Matnini yozing va rangini tanlang:",
@@ -207,7 +207,7 @@ const D = {
     study_sub: "Tap a kanji to see its picture, readings, an example and a memory tip. Hide parts to test yourself.",
     picture: "Picture", in_mistake_list: "in mistake list", you_stats: "Your stats",
     page_not_found: "Page not found.", error_happened: "An error occurred",
-    sub_test: "Test", sub_words: "Words", sub_grammar: "Grammar & sentences", hub_rank: "your rank",
+    sub_test: "Test", sub_words: "Words", sub_grammar: "Grammar", hub_rank: "your rank",
     pfx_menu: "Change prefix", pfx_set: "Set your prefix", pfx_edit_t: "Prefix (title)", pfx_text: "Prefix text (up to 14 characters)", pfx_ph: "e.g. 先輩, Sensei, Ninja",
     pfx_color: "Colour", pfx_preview: "Preview", pfx_remove: "Remove prefix", pfx_saved: "Prefix saved ✓",
     pfx_congrats_t: "Congratulations, {0}!", pfx_congrats: "You made it into the TOP 3 of the activity leaderboard! 🏆 As a reward you can put a prefix (title) of your choice before your name. Everyone will see it on the leaderboard. Type it and pick a colour:",
@@ -336,7 +336,7 @@ const D = {
     study_sub: "Нажмите на кандзи — появятся картинка, чтения, пример и подсказка для запоминания. Скрывайте части, чтобы проверить себя.",
     picture: "Картинка", in_mistake_list: "в списке ошибок", you_stats: "Ваша статистика",
     page_not_found: "Страница не найдена.", error_happened: "Произошла ошибка",
-    sub_test: "Тест", sub_words: "Слова", sub_grammar: "Грамматика и предложения", hub_rank: "место в рейтинге",
+    sub_test: "Тест", sub_words: "Слова", sub_grammar: "Грамматика", hub_rank: "место в рейтинге",
     pfx_menu: "Изменить префикс", pfx_set: "Установить префикс", pfx_edit_t: "Префикс (титул)", pfx_text: "Текст префикса (до 14 символов)", pfx_ph: "напр.: 先輩, Sensei, Ninja",
     pfx_color: "Цвет", pfx_preview: "Как выглядит", pfx_remove: "Убрать префикс", pfx_saved: "Префикс сохранён ✓",
     pfx_congrats_t: "Поздравляем, {0}!", pfx_congrats: "Вы попали в ТОП-3 рейтинга активности! 🏆 В награду можете поставить перед своим именем любой префикс (титул). Его увидят все в таблице лидеров. Напишите текст и выберите цвет:",

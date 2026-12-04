@@ -8,15 +8,15 @@ import {
 import {
   getFirestore, doc, getDoc, getDocs, updateDoc, setDoc, collection, query, orderBy, limit, writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=16";
-import { KANJI } from "./kanji-data.js?v=16";
-import { t, LANG, LANGS, setLang } from "./i18n.js?v=16";
-import { READINGS } from "./reading-data.js?v=16";
-import { VOCAB } from "./vocab-data.js?v=16";
-import { SENTENCES } from "./sentence-data.js?v=16";
-import { KINDS, kindUpd, kindLocal, syncStats, startTimeTracker } from "./stats.js?v=16";
-import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=16";
-import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=16";
+import { firebaseConfig, ADMIN_USERNAME, SITE_NAME } from "./firebase-config.js?v=17";
+import { KANJI } from "./kanji-data.js?v=17";
+import { t, LANG, LANGS, setLang } from "./i18n.js?v=17";
+import { READINGS } from "./reading-data.js?v=17";
+import { VOCAB } from "./vocab-data.js?v=17";
+import { SENTENCES } from "./sentence-data.js?v=17";
+import { KINDS, kindUpd, kindLocal, syncStats, startTimeTracker } from "./stats.js?v=17";
+import { initReading, viewReadHome, viewReadQuiz, viewReadResult, readLabel } from "./reading.js?v=17";
+import { initPractice, viewVocabHome, viewVocabQuiz, viewSentHome, viewSentQuiz, describeAnswer, qtLabel, kindLabel, lessonsLabel, practiceSummaries } from "./practice.js?v=17";
 
 // ---------------- Sozlamalar ----------------
 const VOCAB_N = VOCAB.length, SENT_N = SENTENCES.length;
@@ -102,7 +102,7 @@ function renderHeader(active) {
   const sec = me && SEC[secOf[active]];
   $("#nav").innerHTML = sec ? `
     <a href="#/" class="nav-back">← ${t("nav_home")}</a>
-    <span class="nav-sec"><b>${sec[0]}</b>${esc(sec[1])}</span>
+    <span class="nav-sec"><b>${sec[0]}</b><span class="lbl">${esc(sec[1])}</span></span>
     ${sec[2].map(([k, h, l]) => `<a href="${h}" class="nav-sub ${active === k ? "on" : ""}">${l}</a>`).join("")}` : "";
   $("#nav").classList.toggle("empty", !sec);
   $("#usermenu").hidden = !me;

@@ -716,3 +716,18 @@ h1 .pfx{font-size:13px;vertical-align:5px}
 .pfx-goldt{margin-top:12px}
 .pfx-prev{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:17px}
 .gold-box{border-top-color:#e2a92f}
+/* Setka elementlari tor ekranda chegaradan chiqib ketmasin */
+.units>*,.modes>*,.opts>*,.two>*,.hub-grid>*,.rgrid>*,.study-grid>*,.kpis>*,.rq-o>*,.wrong-grid>*,.gr-list>*,.lb-tabs2>*,.r-settings>*{min-width:0}
+.mode-box strong,.mode-box small{overflow-wrap:break-word}
+.mode-demo b,.mode-demo span{white-space:nowrap}
+.setup,.card{max-width:100%}
+@media (max-width:640px){
+  .nav-sec span.lbl{display:none}
+  .nav a.nav-sub{white-space:nowrap}
+}
+@media (max-width:400px){
+  .nav a.nav-back{padding:5px 8px}
+  .nav a.nav-sub{padding:6px 7px;font-size:12px}
+  .card{padding-left:14px;padding-right:14px}
+  .units,.modes{gap:8px}
+}
